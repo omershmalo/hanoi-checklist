@@ -1,99 +1,171 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ShmalBiA · מונה בירה</title>
-<meta name="theme-color" content="#f2a516">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f5a524">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff8e7;--ink:#2a1a05;--amber:#f2a516;--deep:#7a4a00;--card:#fff;--line:#ecd9ad;--mute:#7d6a48}
-@media(prefers-color-scheme:dark){:root{--bg:#1a1206;--ink:#fbe9c4;--deep:#f5b83a;--card:#2a1d0b;--line:#4a3613;--mute:#c4ab7d}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--amber);color:#2a1a05;padding:20px 16px 60px;position:relative}
-header:after{content:"";position:absolute;inset:auto 0 0 0;height:40px;background:radial-gradient(circle at 20px 0,#fffdf3 20px,transparent 21px) 0 0/40px 40px repeat-x,#fffdf3}
-.w{max-width:760px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{font-size:clamp(28px,7vw,42px);line-height:1.05;margin:0;font-weight:800}
-.big{font-size:clamp(44px,13vw,80px);font-weight:800;line-height:1;margin-top:10px}.big small{font-size:.32em;font-weight:600}
-main{padding:0 16px 40px}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
-h2{margin:0 0 12px;font-size:20px}
-input,select,button{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
-button{background:var(--deep);color:var(--bg);border:0;font-weight:600;cursor:pointer}
-.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.g .full{grid-column:1/-1}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.chips button,.tabs button,.ghost{width:auto;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:400;min-height:40px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tabs button[aria-pressed=true],.chips button.on{background:var(--amber);color:#2a1a05;border-color:var(--amber)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.stats b{display:block;font-size:26px;color:var(--deep)}.stats span{color:var(--mute);font-size:14px}
-.row{display:grid;grid-template-columns:2em minmax(0,7em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;padding:6px 0}
-.bar{height:22px;background:var(--amber);border-radius:6px}.me{font-weight:700}
-ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
-li button{width:auto;min-height:36px;background:transparent;color:var(--mute)}
+:root{--amber:#f5a524;--gold:#ffc94d;--brown:#2b1a0a;--bg:#fff9ec;--card:#fff;--ink:#2b1a0a;--mute:#86704f;--line:#f0e2c2;--soft:#fff1cf;--hot:#ff6b3d}
+@media(prefers-color-scheme:dark){:root{--bg:#150d05;--card:#21160b;--ink:#fbeed3;--mute:#bba27a;--line:#3a2913;--soft:#2e1f0c}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px}
+h1,h2,.num{font-family:"Secular One",Rubik,sans-serif;font-weight:400}
+.w{max-width:720px;margin:auto;padding:0 16px}
+header{background:linear-gradient(180deg,var(--gold),var(--amber));color:var(--brown);padding:18px 0 54px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto 0 -1px 0;height:34px;background:radial-gradient(circle at 18px 0,var(--bg) 17px,transparent 18px) 0 0/36px 34px repeat-x}
+.bub{position:absolute;border-radius:50%;background:#fff6;animation:up 7s linear infinite;bottom:-20px}
+@keyframes up{to{transform:translateY(-260px);opacity:0}}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:"Secular One";font-size:26px;letter-spacing:.5px}
+.hi{font-size:15px;opacity:.85}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin-top:14px}
+.big{font-size:clamp(56px,16vw,92px);line-height:.95}.big small{font-size:18px;font-family:Rubik;font-weight:500;display:block;margin-top:6px}
+.glass{width:74px;height:104px;border:4px solid var(--brown);border-top:0;border-radius:0 0 14px 14px;position:relative;overflow:hidden;background:#fff4}
+.glass i{position:absolute;inset:auto 0 0 0;background:var(--brown);opacity:.85;transition:height .6s}
+.glass b{position:absolute;inset:auto 0 0 0;height:10px;background:#fffbe9}
+.streak{display:inline-flex;align-items:center;gap:6px;background:var(--brown);color:var(--gold);padding:6px 14px;border-radius:99px;font-weight:700;margin-top:12px}
+main{margin-top:-8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 2px 0 var(--line)}
+h2{font-size:22px;margin:0 0 12px}
+.sub{color:var(--mute);font-size:14px;margin:-8px 0 12px}
+input,select,button{font:inherit;font-size:16px;min-height:50px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+button{cursor:pointer}
+.go{background:var(--brown);color:var(--gold);border:0;font-weight:700;font-size:18px}
+@media(prefers-color-scheme:dark){.go{background:var(--amber);color:var(--brown)}}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.full{grid-column:1/-1}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sizes button{min-height:58px;line-height:1.2;font-size:14px;background:var(--bg)}.sizes button b{display:block;font-size:17px}
+.sizes button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--brown)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chips button{width:auto;flex:none;min-height:40px;border-radius:99px;background:var(--soft);border:0}
+.chips button.on{background:var(--amber);color:var(--brown);font-weight:700}
+.st{color:var(--mute);font-size:14px;margin:8px 0 0;min-height:21px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.tabs button{width:auto;flex:none;min-height:38px;border-radius:99px;border:0;background:var(--soft);font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--brown);color:var(--gold)}
+@media(prefers-color-scheme:dark){.tabs button[aria-pressed=true]{background:var(--amber);color:var(--brown)}}
+.row{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0}
+.row .nm{font-weight:500;display:flex;gap:6px;align-items:center}.row .v{font-weight:700}
+.row .bar{grid-column:2/-1;height:10px;background:var(--soft);border-radius:9px;overflow:hidden}.row .bar i{display:block;height:100%;background:var(--amber);border-radius:9px}
+.row.me .nm{color:var(--hot)}
+.rk{font-size:20px;text-align:center}
+.fl{font-size:13px;background:var(--soft);border-radius:99px;padding:1px 8px;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{background:var(--soft);border-radius:16px;padding:14px}.tile .num{font-size:30px;line-height:1.1;display:block}.tile span{color:var(--mute);font-size:14px}
+.tile.fav .num{font-size:20px;overflow-wrap:anywhere}.tile.hot{background:var(--brown);color:var(--gold)}.tile.hot span{color:#e8cfa0}
+.chart{display:flex;align-items:end;gap:4px;height:150px;padding-top:18px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;font-size:11px;color:var(--mute)}
+.chart i{width:100%;background:var(--amber);border-radius:6px 6px 2px 2px;min-height:2px;position:relative}
+.chart i[data-v]:before{content:attr(data-v);position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;color:var(--ink);font-size:11px;white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal span{aspect-ratio:1;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.cal span.l1{background:#ffe09a;color:var(--brown)}.cal span.l2{background:var(--amber);color:var(--brown)}.cal span.l3{background:#c97a00;color:#fff}.cal span.today{outline:2px solid var(--hot)}
+.cal .h{background:none;aspect-ratio:auto;font-size:12px}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}li:last-child{border:0}
+li button{width:auto;min-height:36px;border:0;background:none;color:var(--mute);padding:0 6px}
+li.ev{background:var(--soft);border-radius:12px;padding:10px 12px;border:0;margin:4px 0;font-weight:500}
 .mute{color:var(--mute);font-size:14px}
-#login{position:fixed;inset:0;background:var(--amber);display:grid;place-items:center;padding:20px;z-index:9}
-#login form{background:var(--card);padding:24px;border-radius:20px;width:min(380px,100%);display:grid;gap:12px}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{max-width:180px;border:0;background:none;font-weight:500;color:var(--mute);min-height:54px;border-radius:16px;font-size:15px}
+nav button[aria-current=true]{background:var(--soft);color:var(--ink);font-weight:700}
+nav button span{display:block;font-size:22px;line-height:1}
+#login{position:fixed;inset:0;background:linear-gradient(180deg,var(--gold),var(--amber));display:grid;place-items:center;padding:20px;z-index:30;color:var(--brown)}
+#login form{background:var(--card);color:var(--ink);padding:28px 22px;border-radius:26px;width:min(380px,100%);display:grid;gap:12px;text-align:center;box-shadow:0 20px 50px #5a32004d}
+#login .e{font-size:64px;line-height:1}#login h1{margin:0;font-size:34px}
 [hidden]{display:none!important}
-#cf{position:fixed;inset:0;pointer-events:none;z-index:20;width:100%;height:100%}
-#toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-150%);transition:transform .35s;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:21;max-width:92vw;text-align:center;box-shadow:0 6px 20px #0004}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-160%);transition:transform .35s cubic-bezier(.2,1.4,.4,1);background:var(--brown);color:var(--gold);padding:12px 20px;border-radius:16px;font-weight:700;z-index:41;width:max-content;max-width:92vw;text-align:center;box-shadow:0 10px 30px #0005}
 #toast.on{transform:translate(-50%,0)}
-li.ev{background:light-dark(#fff1cc,#3a2a0e);padding-inline:8px;border-radius:8px}
-@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}.bub{display:none}}
 </style></head><body>
-<div id="login"><form id="lf"><h1>🍺 ShmalBiA</h1><p>מה השם שלך?</p><input id="nm" required maxlength="20" placeholder="השם שלך" autocomplete="nickname"><button>כניסה</button></form></div>
 <canvas id="cf"></canvas><div id="toast" role="status"></div>
-<header><div class="w"><div class="top"><h1>🍺 ShmalBiA</h1><button class="ghost" id="out" style="color:#2a1a05;border-color:#2a1a0555">החלף שם</button></div>
-<div class="big" id="hero">0 <small>ליטר השבוע</small></div><div id="who"></div></div></header>
+<div id="login"><form id="lf"><div class="e">🍺</div><h1>ShmalBiA</h1><p class="mute">סופרים ליטרים ביחד עם החבר׳ה</p><input id="nm" required maxlength="20" placeholder="איך קוראים לך?" autocomplete="nickname"><button class="go">יאללה, נכנסים</button></form></div>
+<header><div id="bubs"></div><div class="w"><div class="top"><div class="logo">ShmalBiA 🍺</div><div class="hi" id="who"></div></div>
+<div class="hero"><div><div class="big num" id="hero">0</div><div class="streak" id="sk">🔥 0 ימים ברצף</div></div><div class="glass" aria-hidden="true"><i id="fill"></i></div></div></div></header>
+
 <main class="w">
-<section><h2>מה שתית?</h2><div class="chips" id="recent"></div>
-<form id="f" class="g"><input id="type" class="full" placeholder="סוג בירה" required list="types" maxlength="40"><datalist id="types"></datalist>
-<select id="ml"><option value="330">בקבוק 330</option><option value="500" selected>חצי 500</option><option value="400">כוס 400</option><option value="568">פיינט 568</option><option value="250">קטנה 250</option><option value="1000">ליטר</option><option value="c">כמות אחרת…</option></select>
+<div id="v-home">
+<section class="card"><h2>מה שותים?</h2>
+<div class="chips" id="recent"></div>
+<form id="f" class="g"><input id="type" class="full" placeholder="סוג בירה, למשל גולדסטאר" required list="types" maxlength="40"><datalist id="types"></datalist>
+<div class="sizes full" id="sizes"></div>
 <input id="cml" class="full" type="number" inputmode="numeric" min="1" max="5000" placeholder="כמה מ״ל? למשל 700" hidden>
-<button>הוסף 🍻</button></form><p class="mute" id="st">מתחבר...</p></section>
-<section><div class="tabs" id="tabs"></div><div class="stats" id="stats"></div></section>
-<section><h2>הקבוצה</h2><div id="board"></div></section>
-<section><h2>הסוגים שלי</h2><div id="kinds"></div></section>
-<section><h2>הכי נשתות בקבוצה</h2><div id="gkinds"></div></section>
-<section><h2>פיד</h2><ul id="feed"></ul></section>
+<button class="go full">הוסף לחשבון 🍻</button></form><p class="st" id="st">מתחבר...</p></section>
+<section class="card"><h2>הטבלה</h2><div class="tabs" id="tabs"></div><div id="board"></div></section>
+<section class="card"><h2>מה קורה</h2><ul id="feed"></ul></section>
+</div>
+
+<div id="v-me" hidden>
+<section class="card"><h2 id="meTitle">הנתונים שלי</h2><div class="tiles" id="tiles"></div></section>
+<section class="card"><h2>12 השבועות האחרונים</h2><p class="sub">ליטרים בשבוע</p><div class="chart" id="chart"></div></section>
+<section class="card"><h2>לוח שתייה</h2><p class="sub">5 השבועות האחרונים · ככל שכהה יותר, שתית יותר</p><div class="cal" id="cal"></div></section>
+<section class="card"><h2>הבירות שלי</h2><div id="kinds"></div></section>
+<section class="card"><h2>היסטוריה</h2><ul id="hist"></ul></section>
+<button id="out" style="margin-top:14px;background:none">החלף משתמש</button>
+</div>
 </main>
+<nav><button data-v="home" aria-current="true"><span>🍻</span>הבר</button><button data-v="me"><span>📊</span>אני</button></nav>
+
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyAJd1jx42_Nn4-Z_MwZ7dDcjLlZDgqUS2o",authDomain:"shmalbia.firebaseapp.com",projectId:"shmalbia",storageBucket:"shmalbia.firebasestorage.app",messagingSenderId:"228895136705",appId:"1:228895136705:web:d0314a402f99ed805cad40"});
 const fs=getFirestore(app),col=collection(fs,"drinks");
-const P=[["day","היום"],["week","השבוע"],["month","החודש"],["year","השנה"],["all","כל הזמנים"]];
+const P=[["day","היום"],["week","השבוע"],["month","החודש"],["year","השנה"],["all","תמיד"]];
+const S=[["330","בקבוק","330"],["500","חצי","500"],["568","פיינט","568"],["400","כוס","400"],["1000","ליטר","1000"],["c","אחר","✏️"]];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const L=ml=>(+(ml/1000).toFixed(2)).toString();
-let me=localStorage.getItem("beerName")||"",period="week",all=[];
-const showLogin=()=>{$("login").hidden=!!me;$("who").textContent=me?"שלום "+me:""};showLogin();
+let me=localStorage.getItem("beerName")||"",period="day",all=[],size=localStorage.getItem("beerSize")||"500",view="home";
+$("bubs").innerHTML=Array.from({length:12},(_,i)=>{const z=4+Math.random()*10;return`<i class="bub" style="width:${z}px;height:${z}px;left:${Math.random()*100}%;animation-delay:${-Math.random()*7}s;animation-duration:${5+Math.random()*5}s"></i>`}).join("");
+const showLogin=()=>{$("login").hidden=!!me;$("who").textContent=me?"היי "+me+" 👋":""};showLogin();
 $("lf").onsubmit=e=>{e.preventDefault();me=$("nm").value.trim();if(!me)return;localStorage.setItem("beerName",me);showLogin();render()};
 $("out").onclick=()=>{me="";localStorage.removeItem("beerName");$("nm").value="";showLogin()};
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-current",x==b);$("v-home").hidden=view!="home";$("v-me").hidden=view!="me";scrollTo(0,0);render()};
+$("sizes").innerHTML=S.map(([v,n,m])=>`<button type="button" data-s="${v}"><b>${m}</b>${n}</button>`).join("");
+const paintSize=()=>{for(const b of $("sizes").children)b.setAttribute("aria-pressed",b.dataset.s==size);$("cml").hidden=size!="c"};paintSize();
+$("sizes").onclick=e=>{const b=e.target.closest("button");if(!b)return;size=b.dataset.s;try{localStorage.setItem("beerSize",size)}catch{}paintSize();if(size=="c")$("cml").focus()};
+const day0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return+d};
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
 function start(p){const d=new Date();d.setHours(0,0,0,0);if(p=="day")return+d;if(p=="week"){d.setDate(d.getDate()-d.getDay());return+d}if(p=="month"){d.setDate(1);return+d}if(p=="year"){d.setMonth(0,1);return+d}return 0}
 const inP=(a,p)=>a.filter(x=>x.t>=start(p)),sum=a=>a.reduce((s,x)=>s+x.ml,0);
+const by=(a,f)=>a.reduce((o,x)=>(o[x[f]]=(o[x[f]]||0)+x.ml,o),{});
+function streaks(a){const days=new Set(a.map(x=>dkey(x.t)));const d=new Date();d.setHours(12);if(!days.has(dkey(d)))d.setDate(d.getDate()-1);let cur=0;while(days.has(dkey(d))){cur++;d.setDate(d.getDate()-1)}
+ const sorted=[...new Set(a.map(x=>day0(x.t)))].sort((x,y)=>x-y);let best=0,run=0,prev=0;for(const t of sorted){run=prev&&Math.round((t-prev)/864e5)==1?run+1:1;best=Math.max(best,run);prev=t}return{cur,best,days:days.size}}
 $("tabs").innerHTML=P.map(([k,n])=>`<button data-p="${k}">${n}</button>`).join("");
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b){period=b.dataset.p;render()}};
-const bars=(obj,hl)=>{const r=Object.entries(obj).sort((a,b)=>b[1]-a[1]),m=r[0]?.[1]||1;return r.length?r.map(([k,v],i)=>`<div class="row ${k==hl?"me":""}"><span>${["🥇","🥈","🥉"][i]||i+1}</span><span>${esc(k)}</span><div class="bar" style="width:${Math.max(v/m*100,2)}%"></div><span>${L(v)} ל׳</span></div>`).join(""):'<p class="mute">עוד אין בירות בתקופה הזו</p>'};
+const medal=i=>["🥇","🥈","🥉"][i]||i+1;
+const bars=(obj,hl,extra)=>{const r=Object.entries(obj).sort((a,b)=>b[1]-a[1]),m=r[0]?.[1]||1;return r.length?r.map(([k,v],i)=>`<div class="row ${k==hl?"me":""}"><span class="rk">${medal(i)}</span><span class="nm">${esc(k)}${extra?extra(k):""}</span><span class="v">${L(v)} ל׳</span><div class="bar"><i style="width:${Math.max(v/m*100,2)}%"></i></div></div>`).join(""):'<p class="mute">עוד אין פה כלום. מי פותח ראשון? 🍺</p>'};
 function render(){
- const mine=all.filter(x=>x.name==me);
+ const mine=all.filter(x=>x.name==me),sk=streaks(mine),today=sum(inP(mine,"day"));
+ $("hero").innerHTML=`${L(today)}<small>ליטר היום · ${L(sum(inP(mine,"week")))} השבוע</small>`;
+ $("fill").style.height=Math.min(today%1000/10||(today?100:0),100)+"%";
+ $("sk").textContent=sk.cur?`🔥 ${sk.cur} ${sk.cur==1?"יום":"ימים"} ברצף`:"🔥 תתחיל רצף היום";
  for(const b of $("tabs").children)b.setAttribute("aria-pressed",b.dataset.p==period);
- $("hero").innerHTML=`${L(sum(inP(mine,"week")))} <small>ליטר השבוע</small>`;
- $("stats").innerHTML=P.map(([k,n])=>{const a=inP(mine,k);return`<div><b>${L(sum(a))} ל׳</b><span>${n} · ${a.length} בירות</span></div>`}).join("");
- const by=(a,f)=>a.reduce((o,x)=>(o[x[f]]=(o[x[f]]||0)+x.ml,o),{});
  const pa=inP(all,period),ppl=by(pa,"name");if(me&&!(me in ppl))ppl[me]=0;
- $("board").innerHTML=bars(ppl,me);$("kinds").innerHTML=bars(by(inP(mine,period),"type"));$("gkinds").innerHTML=bars(by(pa,"type"));
+ const sks={};$("board").innerHTML=bars(ppl,me,n=>{const c=(sks[n]??=streaks(all.filter(x=>x.name==n))).cur;return c>1?` <span class="fl">🔥${c}</span>`:""});
  const types=[...new Set(mine.map(x=>x.type))];
  $("types").innerHTML=[...new Set(all.map(x=>x.type))].map(t=>`<option value="${esc(t)}">`).join("");
- $("recent").innerHTML=types.slice(0,6).map(t=>`<button type="button" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("");
- const ev=events().map(e=>({...e,ev:1})),items=[...all.slice(0,40),...ev].sort((a,b)=>b.t-a.t||(b.ev?1:-1)).slice(0,60);
- $("feed").innerHTML=items.map(x=>x.ev?`<li class="ev"><span>${esc(evText(x))}</span><span class="mute">${new Date(x.t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}</span></li>`:`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל</span><span class="mute">${new Date(x.t).toLocaleString("he-IL",{weekday:"short",hour:"2-digit",minute:"2-digit"})}${x.name==me?` <button data-d="${esc(x.id)}" aria-label="מחק">✕</button>`:""}</span></li>`).join("")||'<li class="mute">עוד אין כלום. תפתחו בירה!</li>';
+ $("recent").innerHTML=types.slice(0,8).map(t=>`<button type="button" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("");
+ const ev=events().map(e=>({...e,ev:1})),items=[...all.slice(0,40),...ev].sort((a,b)=>b.t-a.t||(b.ev?1:-1)).slice(0,50);
+ const tm=t=>new Date(t).toLocaleString("he-IL",{weekday:"short",hour:"2-digit",minute:"2-digit"});
+ $("feed").innerHTML=items.map(x=>x.ev?`<li class="ev"><span>${esc(evText(x))}</span><span class="mute">${tm(x.t)}</span></li>`:`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל</span><span class="mute">${tm(x.t)}</span></li>`).join("")||'<li class="mute">שקט פה... תפתחו בירה!</li>';
+ if(view=="me")renderMe(mine,sk);
 }
-const getMl=()=>{if($("ml").value!="c")return+$("ml").value;const v=Math.round(+$("cml").value);if(!(v>0&&v<=5000)){$("st").textContent="כתוב כמות בין 1 ל-5000 מ״ל";$("cml").focus();return 0}return v};
-$("ml").onchange=()=>{$("cml").hidden=$("ml").value!="c";if(!$("cml").hidden)$("cml").focus()};
-async function add(type,ml){type=type.trim();if(!type||!me||!ml)return;$("st").textContent="שומר...";
- try{await addDoc(col,{name:me,type,ml:+ml,t:Date.now()});$("st").textContent="נשמר ✓ לחיים!"}catch(e){$("st").textContent="השמירה נכשלה: "+e.message}}
-$("f").onsubmit=e=>{e.preventDefault();const m=getMl();if(!m)return;add($("type").value,m);$("type").value=""};
-$("recent").onclick=e=>{const b=e.target.closest("button");if(b)add(b.dataset.t,getMl())};
-$("feed").onclick=e=>{const b=e.target.closest("button[data-d]");if(b)deleteDoc(doc(fs,"drinks",b.dataset.d))};
+function renderMe(mine,sk){
+ $("meTitle").textContent="הנתונים של "+me;
+ const byDay=by(mine.map(x=>({...x,d:dkey(x.t)})),"d"),dv=Object.values(byDay),bestDay=Math.max(0,...dv);
+ const fav=Object.entries(by(mine,"type")).sort((a,b)=>b[1]-a[1])[0];
+ const T=[["hot",sk.cur,"ימים ברצף 🔥"],["",sk.best,"הרצף הכי ארוך"],["",L(sum(mine))+" ל׳","סה״כ מאז ומעולם"],["",mine.length,"בירות"],["",L(sum(inP(mine,"week")))+" ל׳","השבוע"],["",L(sum(inP(mine,"month")))+" ל׳","החודש"],["",sk.days,"ימי שתייה"],["",dv.length?L(sum(mine)/dv.length)+" ל׳":"0","ממוצע ליום שתייה"],["",L(bestDay)+" ל׳","השיא היומי"],["fav",fav?esc(fav[0]):"—","הבירה האהובה"]];
+ $("tiles").innerHTML=T.map(([c,v,n])=>`<div class="tile ${c}"><span class="num">${v}</span><span>${n}</span></div>`).join("");
+ const w0=start("week"),wk=Array.from({length:12},(_,i)=>{const s=w0-(11-i)*7*864e5,e=s+7*864e5;return{s,v:sum(mine.filter(x=>x.t>=s&&x.t<e))}}),mx=Math.max(...wk.map(w=>w.v),1);
+ $("chart").innerHTML=wk.map(w=>{const d=new Date(w.s);return`<div><i style="height:${w.v/mx*100}%" ${w.v?`data-v="${L(w.v)}"`:""}></i>${d.getDate()}/${d.getMonth()+1}</div>`}).join("");
+ const c0=new Date(w0-4*7*864e5),td=dkey(Date.now());let h=["א","ב","ג","ד","ה","ו","ש"].map(x=>`<span class="h">${x}</span>`).join("");
+ for(let i=0;i<35;i++){const d=new Date(c0);d.setDate(d.getDate()+i);const k=dkey(d),v=byDay[k]||0,l=v?v<1000?1:v<2000?2:3:0;h+=`<span class="${l?"l"+l:""} ${k==td?"today":""}" title="${L(v)} ל׳">${d>new Date()?"":d.getDate()}</span>`}
+ $("cal").innerHTML=h;
+ $("kinds").innerHTML=bars(by(mine,"type"));
+ $("hist").innerHTML=mine.slice(0,60).map(x=>`<li><span>${esc(x.type)} · ${x.ml} מ״ל<br><span class="mute">${new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}</span></span><button data-d="${esc(x.id)}" aria-label="מחק">🗑️</button></li>`).join("")||'<li class="mute">עוד לא רשמת כלום</li>';
+}
 function events(){const tot={},out=[];
  for(const x of all.filter(x=>x.t>=start("day")).slice().reverse()){const n=x.name,b=tot[n]||0,a=b+x.ml;
   for(const o in tot)if(o!=n&&tot[o]>=b&&tot[o]<a)out.push({t:x.t,k:"o"+x.id+o,type:"o",a:n,b:o});
@@ -102,10 +174,16 @@ function events(){const tot={},out=[];
 const evText=e=>e.type=="o"?`🔥 ${e.a} עקף את ${e.b} היום!`:`🎉 ${e.a} הגיע ל-${e.n} ליטר היום!`;
 let seen=null,tq=[],tBusy=false;
 function toast(m){tq.push(m);if(tBusy)return;const nx=()=>{const t=$("toast");if(!tq.length){tBusy=false;return}tBusy=true;t.textContent=tq.shift();t.classList.add("on");setTimeout(()=>{t.classList.remove("on");setTimeout(nx,400)},3500)};nx()}
-function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("cf"),x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,C=["#f2a516","#ffd166","#fff","#7a4a00","#e3120b","#2e6f8e"];
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("cf"),x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,C=["#f5a524","#ffc94d","#fff","#2b1a0a","#ff6b3d","#6cc3ff"];
  const ps=Array.from({length:180},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:C[Math.random()*C.length|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
  let f=0;(function d(){x.clearRect(0,0,W,H);for(const p of ps){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}if(++f<200)requestAnimationFrame(d);else x.clearRect(0,0,W,H)})()}
 function announce(){const ev=events();if(seen){for(const e of ev)if(!seen.has(e.k)&&Date.now()-e.t<120000){toast(evText(e));if(e.type=="l")confetti()}}seen=new Set(ev.map(e=>e.k))}
+const getMl=()=>{if(size!="c")return+size;const v=Math.round(+$("cml").value);if(!(v>0&&v<=5000)){$("st").textContent="כתוב כמות בין 1 ל-5000 מ״ל";$("cml").focus();return 0}return v};
+async function add(type,ml){type=type.trim();if(!type||!me||!ml)return;$("st").textContent="שומר...";
+ try{await addDoc(col,{name:me,type,ml:+ml,t:Date.now()});$("st").textContent="נשמר ✓ לחיים! 🍻"}catch(e){$("st").textContent="השמירה נכשלה: "+e.message}}
+$("f").onsubmit=e=>{e.preventDefault();const m=getMl();if(!m)return;add($("type").value,m);$("type").value=""};
+$("recent").onclick=e=>{const b=e.target.closest("button");if(b){const m=getMl();if(m)add(b.dataset.t,m)}};
+$("hist").onclick=e=>{const b=e.target.closest("button[data-d]");if(b)deleteDoc(doc(fs,"drinks",b.dataset.d))};
 render();
-onSnapshot(col,s=>{all=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name&&x.ml&&x.t).sort((a,b)=>b.t-a.t);$("st").textContent="מחובר ✓";announce();render()},e=>$("st").textContent="שגיאה: "+e.message);
+onSnapshot(col,s=>{all=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name&&x.ml&&x.t).sort((a,b)=>b.t-a.t);if(!/נשמר|שומר/.test($("st").textContent))$("st").textContent="מחובר ✓";announce();render()},e=>$("st").textContent="שגיאה: "+e.message);
 </script></body></html>
