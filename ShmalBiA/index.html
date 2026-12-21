@@ -47,7 +47,8 @@ li.ev{background:light-dark(#fff1cc,#3a2a0e);padding-inline:8px;border-radius:8p
 <main class="w">
 <section><h2>מה שתית?</h2><div class="chips" id="recent"></div>
 <form id="f" class="g"><input id="type" class="full" placeholder="סוג בירה" required list="types" maxlength="40"><datalist id="types"></datalist>
-<select id="ml"><option value="330">בקבוק 330</option><option value="500" selected>חצי 500</option><option value="400">כוס 400</option><option value="568">פיינט 568</option><option value="250">קטנה 250</option><option value="1000">ליטר</option></select>
+<select id="ml"><option value="330">בקבוק 330</option><option value="500" selected>חצי 500</option><option value="400">כוס 400</option><option value="568">פיינט 568</option><option value="250">קטנה 250</option><option value="1000">ליטר</option><option value="c">כמות אחרת…</option></select>
+<input id="cml" class="full" type="number" inputmode="numeric" min="1" max="5000" placeholder="כמה מ״ל? למשל 700" hidden>
 <button>הוסף 🍻</button></form><p class="mute" id="st">מתחבר...</p></section>
 <section><div class="tabs" id="tabs"></div><div class="stats" id="stats"></div></section>
 <section><h2>הקבוצה</h2><div id="board"></div></section>
@@ -86,10 +87,12 @@ function render(){
  const ev=events().map(e=>({...e,ev:1})),items=[...all.slice(0,40),...ev].sort((a,b)=>b.t-a.t||(b.ev?1:-1)).slice(0,60);
  $("feed").innerHTML=items.map(x=>x.ev?`<li class="ev"><span>${esc(evText(x))}</span><span class="mute">${new Date(x.t).toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}</span></li>`:`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל</span><span class="mute">${new Date(x.t).toLocaleString("he-IL",{weekday:"short",hour:"2-digit",minute:"2-digit"})}${x.name==me?` <button data-d="${esc(x.id)}" aria-label="מחק">✕</button>`:""}</span></li>`).join("")||'<li class="mute">עוד אין כלום. תפתחו בירה!</li>';
 }
-async function add(type,ml){type=type.trim();if(!type||!me)return;$("st").textContent="שומר...";
+const getMl=()=>{if($("ml").value!="c")return+$("ml").value;const v=Math.round(+$("cml").value);if(!(v>0&&v<=5000)){$("st").textContent="כתוב כמות בין 1 ל-5000 מ״ל";$("cml").focus();return 0}return v};
+$("ml").onchange=()=>{$("cml").hidden=$("ml").value!="c";if(!$("cml").hidden)$("cml").focus()};
+async function add(type,ml){type=type.trim();if(!type||!me||!ml)return;$("st").textContent="שומר...";
  try{await addDoc(col,{name:me,type,ml:+ml,t:Date.now()});$("st").textContent="נשמר ✓ לחיים!"}catch(e){$("st").textContent="השמירה נכשלה: "+e.message}}
-$("f").onsubmit=e=>{e.preventDefault();add($("type").value,$("ml").value);$("type").value=""};
-$("recent").onclick=e=>{const b=e.target.closest("button");if(b)add(b.dataset.t,$("ml").value)};
+$("f").onsubmit=e=>{e.preventDefault();const m=getMl();if(!m)return;add($("type").value,m);$("type").value=""};
+$("recent").onclick=e=>{const b=e.target.closest("button");if(b)add(b.dataset.t,getMl())};
 $("feed").onclick=e=>{const b=e.target.closest("button[data-d]");if(b)deleteDoc(doc(fs,"drinks",b.dataset.d))};
 function events(){const tot={},out=[];
  for(const x of all.filter(x=>x.t>=start("day")).slice().reverse()){const n=x.name,b=tot[n]||0,a=b+x.ml;
