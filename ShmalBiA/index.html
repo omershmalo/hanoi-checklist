@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShmalBiA · מונה בירה</title>
+<meta name="theme-color" content="#f2a516">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8e7;--ink:#2a1a05;--amber:#f2a516;--deep:#7a4a00;--card:#fff;--line:#ecd9ad;--mute:#7d6a48}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1206;--ink:#fbe9c4;--deep:#f5b83a;--card:#2a1d0b;--line:#4a3613;--mute:#c4ab7d}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--amber);color:#2a1a05;padding:20px 16px 60px;position:relative}
+header:after{content:"";position:absolute;inset:auto 0 0 0;height:40px;background:radial-gradient(circle at 20px 0,#fffdf3 20px,transparent 21px) 0 0/40px 40px repeat-x,#fffdf3}
+.w{max-width:760px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.05;margin:0;font-weight:800}
+.big{font-size:clamp(44px,13vw,80px);font-weight:800;line-height:1;margin-top:10px}.big small{font-size:.32em;font-weight:600}
+main{padding:0 16px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+h2{margin:0 0 12px;font-size:20px}
+input,select,button{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
+button{background:var(--deep);color:var(--bg);border:0;font-weight:600;cursor:pointer}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.g .full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips button,.tabs button,.ghost{width:auto;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:400;min-height:40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button[aria-pressed=true],.chips button.on{background:var(--amber);color:#2a1a05;border-color:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stats b{display:block;font-size:26px;color:var(--deep)}.stats span{color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:2em minmax(0,7em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;padding:6px 0}
+.bar{height:22px;background:var(--amber);border-radius:6px}.me{font-weight:700}
+ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+li button{width:auto;min-height:36px;background:transparent;color:var(--mute)}
+.mute{color:var(--mute);font-size:14px}
+#login{position:fixed;inset:0;background:var(--amber);display:grid;place-items:center;padding:20px;z-index:9}
+#login form{background:var(--card);padding:24px;border-radius:20px;width:min(380px,100%);display:grid;gap:12px}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="login"><form id="lf"><h1>🍺 ShmalBiA</h1><p>מה השם שלך?</p><input id="nm" required maxlength="20" placeholder="השם שלך" autocomplete="nickname"><button>כניסה</button></form></div>
+<header><div class="w"><div class="top"><h1>🍺 ShmalBiA</h1><button class="ghost" id="out" style="color:#2a1a05;border-color:#2a1a0555">החלף שם</button></div>
+<div class="big" id="hero">0 <small>ליטר השבוע</small></div><div id="who"></div></div></header>
+<main class="w">
+<section><h2>מה שתית?</h2><div class="chips" id="recent"></div>
+<form id="f" class="g"><input id="type" class="full" placeholder="סוג בירה" required list="types" maxlength="40"><datalist id="types"></datalist>
+<select id="ml"><option value="330">בקבוק 330</option><option value="500" selected>חצי 500</option><option value="400">כוס 400</option><option value="568">פיינט 568</option><option value="250">קטנה 250</option><option value="1000">ליטר</option></select>
+<button>הוסף 🍻</button></form><p class="mute" id="st">מתחבר...</p></section>
+<section><div class="tabs" id="tabs"></div><div class="stats" id="stats"></div></section>
+<section><h2>הקבוצה</h2><div id="board"></div></section>
+<section><h2>הסוגים שלי</h2><div id="kinds"></div></section>
+<section><h2>הכי נשתות בקבוצה</h2><div id="gkinds"></div></section>
+<section><h2>פיד</h2><ul id="feed"></ul></section>
+</main>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAJd1jx42_Nn4-Z_MwZ7dDcjLlZDgqUS2o",authDomain:"shmalbia.firebaseapp.com",projectId:"shmalbia",storageBucket:"shmalbia.firebasestorage.app",messagingSenderId:"228895136705",appId:"1:228895136705:web:d0314a402f99ed805cad40"});
+const fs=getFirestore(app),col=collection(fs,"drinks");
+const P=[["day","היום"],["week","השבוע"],["month","החודש"],["year","השנה"],["all","כל הזמנים"]];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const L=ml=>(+(ml/1000).toFixed(2)).toString();
+let me=localStorage.getItem("beerName")||"",period="week",all=[];
+const showLogin=()=>{$("login").hidden=!!me;$("who").textContent=me?"שלום "+me:""};showLogin();
+$("lf").onsubmit=e=>{e.preventDefault();me=$("nm").value.trim();if(!me)return;localStorage.setItem("beerName",me);showLogin();render()};
+$("out").onclick=()=>{me="";localStorage.removeItem("beerName");$("nm").value="";showLogin()};
+function start(p){const d=new Date();d.setHours(0,0,0,0);if(p=="day")return+d;if(p=="week"){d.setDate(d.getDate()-d.getDay());return+d}if(p=="month"){d.setDate(1);return+d}if(p=="year"){d.setMonth(0,1);return+d}return 0}
+const inP=(a,p)=>a.filter(x=>x.t>=start(p)),sum=a=>a.reduce((s,x)=>s+x.ml,0);
+$("tabs").innerHTML=P.map(([k,n])=>`<button data-p="${k}">${n}</button>`).join("");
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){period=b.dataset.p;render()}};
+const bars=(obj,hl)=>{const r=Object.entries(obj).sort((a,b)=>b[1]-a[1]),m=r[0]?.[1]||1;return r.length?r.map(([k,v],i)=>`<div class="row ${k==hl?"me":""}"><span>${["🥇","🥈","🥉"][i]||i+1}</span><span>${esc(k)}</span><div class="bar" style="width:${Math.max(v/m*100,2)}%"></div><span>${L(v)} ל׳</span></div>`).join(""):'<p class="mute">עוד אין בירות בתקופה הזו</p>'};
+function render(){
+ const mine=all.filter(x=>x.name==me);
+ for(const b of $("tabs").children)b.setAttribute("aria-pressed",b.dataset.p==period);
+ $("hero").innerHTML=`${L(sum(inP(mine,"week")))} <small>ליטר השבוע</small>`;
+ $("stats").innerHTML=P.map(([k,n])=>{const a=inP(mine,k);return`<div><b>${L(sum(a))} ל׳</b><span>${n} · ${a.length} בירות</span></div>`}).join("");
+ const by=(a,f)=>a.reduce((o,x)=>(o[x[f]]=(o[x[f]]||0)+x.ml,o),{});
+ const pa=inP(all,period),ppl=by(pa,"name");if(me&&!(me in ppl))ppl[me]=0;
+ $("board").innerHTML=bars(ppl,me);$("kinds").innerHTML=bars(by(inP(mine,period),"type"));$("gkinds").innerHTML=bars(by(pa,"type"));
+ const types=[...new Set(mine.map(x=>x.type))];
+ $("types").innerHTML=[...new Set(all.map(x=>x.type))].map(t=>`<option value="${esc(t)}">`).join("");
+ $("recent").innerHTML=types.slice(0,6).map(t=>`<button type="button" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("");
+ $("feed").innerHTML=all.slice(0,40).map(x=>`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל</span><span class="mute">${new Date(x.t).toLocaleString("he-IL",{weekday:"short",hour:"2-digit",minute:"2-digit"})}${x.name==me?` <button data-d="${esc(x.id)}" aria-label="מחק">✕</button>`:""}</span></li>`).join("")||'<li class="mute">עוד אין כלום. תפתחו בירה!</li>';
+}
+async function add(type,ml){type=type.trim();if(!type||!me)return;$("st").textContent="שומר...";
+ try{await addDoc(col,{name:me,type,ml:+ml,t:Date.now()});$("st").textContent="נשמר ✓ לחיים!"}catch(e){$("st").textContent="השמירה נכשלה: "+e.message}}
+$("f").onsubmit=e=>{e.preventDefault();add($("type").value,$("ml").value);$("type").value=""};
+$("recent").onclick=e=>{const b=e.target.closest("button");if(b)add(b.dataset.t,$("ml").value)};
+$("feed").onclick=e=>{const b=e.target.closest("button[data-d]");if(b)deleteDoc(doc(fs,"drinks",b.dataset.d))};
+render();
+onSnapshot(col,s=>{all=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name&&x.ml&&x.t).sort((a,b)=>b.t-a.t);$("st").textContent="מחובר ✓";render()},e=>$("st").textContent="שגיאה: "+e.message);
+</script></body></html>
