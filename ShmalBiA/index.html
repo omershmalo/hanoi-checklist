@@ -74,6 +74,11 @@ nav button span{display:block;font-size:22px;line-height:1}
 #login form{background:var(--card);color:var(--ink);padding:28px 22px;border-radius:26px;width:min(380px,100%);display:grid;gap:12px;text-align:center;box-shadow:0 20px 50px #5a32004d}
 #login h1{margin:0;font-size:34px}
 [hidden]{display:none!important}
+.nt{display:block;margin-top:4px;font-size:14px;color:var(--ink);background:var(--soft);border-radius:10px;padding:6px 10px;font-style:italic;overflow-wrap:anywhere;white-space:pre-wrap}
+.nt .ic{width:14px;height:14px;margin-inline-end:4px;opacity:.6}
+textarea{font:inherit;font-size:16px;width:100%;min-height:76px;border-radius:14px;border:1.5px solid var(--line);padding:10px 14px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.dl .nt{grid-column:1/-1}
 .ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 .ic.f{fill:currentColor}
 .medal{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft);color:var(--mute)}
@@ -136,6 +141,7 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></symbol>
 </defs></svg>
 <canvas id="cf"></canvas><div id="toast" role="status"></div>
@@ -152,6 +158,7 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 <input id="cml" class="full" type="number" inputmode="numeric" min="1" max="5000" placeholder="כמה מ״ל? למשל 700" hidden>
 <div class="rate full"><div class="rh"><span><b>איך היא?</b> <span class="mute">גרור את העיגול · לא חובה</span></span><span class="score off" id="sv">—</span></div>
 <input type="range" class="rng off" id="rg" min="1" max="10" step="0.1" value="7" aria-label="ציון 1 עד 10"><div class="ends"><span>1 · גרוע</span><button type="button" class="clr" id="rclr" hidden>בלי ציון</button><span>10 · מושלם</span></div></div>
+<textarea id="note" class="full" maxlength="200" rows="2" placeholder="הערה על הבירה (לא חובה), למשל: מרירה, טובה מהחבית"></textarea>
 <button class="go full"><svg class="ic"><use href="#i-plus"/></svg> הוסף לחשבון</button></form><p class="st" id="st">מתחבר...</p></section>
 <section class="card"><h2>הטבלה</h2><div class="tabs" id="tabs"></div><div id="board"></div></section>
 <section class="card"><h2>מה קורה</h2><ul id="feed"></ul></section>
@@ -167,8 +174,9 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 <button id="out" style="margin-top:14px;background:none"><svg class="ic"><use href="#i-out"/></svg> החלף משתמש</button>
 </div>
 </main>
-<div id="sheet" hidden><div><h2 id="shT">דרג</h2><p class="mute" id="shS"></p><div class="rate"><div class="rh"><span class="mute">גרור את העיגול</span><span class="score" id="sv2">7.0</span></div>
+<div id="sheet" hidden><div><h2 id="shT">ציון והערה</h2><p class="mute" id="shS"></p><div class="rate"><div class="rh"><span class="mute">גרור את העיגול · לא חובה</span><span class="score" id="sv2">7.0</span></div>
 <input type="range" class="rng" id="rg2" min="1" max="10" step="0.1" value="7" aria-label="ציון 1 עד 10"><div class="ends"><span>1 · גרוע</span><span>10 · מושלם</span></div></div>
+<textarea id="shN" maxlength="200" rows="3" placeholder="הערה (לא חובה)" style="margin-top:12px"></textarea>
 <div class="g" style="margin-top:14px"><button type="button" id="shClr">מחק ציון</button><button type="button" class="go" id="shOk">שמור</button></div></div></div>
 <nav><button data-v="home" aria-current="true"><span><svg class="ic"><use href="#i-beer"/></svg></span>הבר</button><button data-v="me"><span><svg class="ic"><use href="#i-chart"/></svg></span>אני</button></nav>
 <div id="det" hidden><div><div class="dh"><div><h2 id="dT"></h2><p id="dS"></p></div><button type="button" class="xb" id="dX" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="db" id="dB"></div></div></div>
@@ -211,11 +219,13 @@ rg.oninput=()=>{rate=+(+rg.value).toFixed(1);rg.classList.remove("off");$("sv").
 rg.onpointerdown=()=>{if(!rate)rg.oninput()};
 const clearRate=()=>{rate=0;rg.value=7;rg.classList.add("off");$("sv").classList.add("off");paintR(rg,$("sv"),7);$("sv").textContent="—";$("rclr").hidden=true};
 $("rclr").onclick=clearRate;
-let shX=null;const rg2=$("rg2");rg2.oninput=()=>paintR(rg2,$("sv2"),rg2.value);
-const openSheet=x=>{shX=x;$("shT").textContent="דרג: "+x.type;$("shS").textContent=x.ml+" מ״ל · "+new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});rg2.value=sc(x)||7;paintR(rg2,$("sv2"),rg2.value);$("shClr").hidden=!sc(x);$("sheet").hidden=false};
+let shX=null,shT=false;const rg2=$("rg2");rg2.oninput=()=>{shT=true;rg2.classList.remove("off");$("sv2").classList.remove("off");paintR(rg2,$("sv2"),rg2.value)};
+rg2.onpointerdown=()=>{if(!shT)rg2.oninput()};
+const openSheet=x=>{shX=x;shT=!!sc(x);rg2.classList.toggle("off",!shT);$("shN").value=x.n||"";$("shT").textContent=x.type;$("shS").textContent=x.ml+" מ״ל · "+new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});rg2.value=sc(x)||7;paintR(rg2,$("sv2"),rg2.value);$("sv2").classList.toggle("off",!shT);if(!shT)$("sv2").textContent="—";$("shClr").hidden=!sc(x);$("sheet").hidden=false};
 $("sheet").onclick=e=>{if(e.target.id=="sheet")$("sheet").hidden=true};
-$("shOk").onclick=()=>{if(shX)updateDoc(doc(fs,"drinks",shX.id),{s:+(+rg2.value).toFixed(1),r:0});$("sheet").hidden=true};
-$("shClr").onclick=()=>{if(shX)updateDoc(doc(fs,"drinks",shX.id),{s:0,r:0});$("sheet").hidden=true};
+$("shOk").onclick=()=>{if(shX)updateDoc(doc(fs,"drinks",shX.id),{s:shT?+(+rg2.value).toFixed(1):0,r:0,n:$("shN").value.trim().slice(0,200)});$("sheet").hidden=true};
+$("shClr").onclick=()=>{shT=false;rg2.value=7;rg2.classList.add("off");paintR(rg2,$("sv2"),7);$("sv2").classList.add("off");$("sv2").textContent="—";$("shClr").hidden=true};
+const nt=x=>x.n?`<span class="nt">${I("note")}${esc(x.n)}</span>`:"";
 const st=x=>sc(x)?` · ${I("star","f")} ${sc(x).toFixed(1)}`:"";
 function render(){
  const mine=all.filter(x=>x.name==me),sk=streaks(mine),today=sum(inP(mine,"day"));
@@ -230,7 +240,7 @@ function render(){
  $("recent").innerHTML=types.slice(0,8).map(t=>`<button type="button" data-t="${esc(t)}">${I("plus")} ${esc(t)}</button>`).join("");
  const ev=events().map(e=>({...e,ev:1})),items=[...all.slice(0,40),...ev].sort((a,b)=>b.t-a.t||(b.ev?1:-1)).slice(0,50);
  const tm=t=>new Date(t).toLocaleString("he-IL",{weekday:"short",hour:"2-digit",minute:"2-digit"});
- $("feed").innerHTML=items.map(x=>x.ev?`<li class="ev"><span class="evi">${I(x.type=="o"?"up":"trophy")}</span><span>${esc(evText(x))}</span><span class="mute">${tm(x.t)}</span></li>`:`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל${st(x)}</span><span class="mute">${tm(x.t)}</span></li>`).join("")||'<li class="mute">שקט פה... תפתחו בירה!</li>';
+ $("feed").innerHTML=items.map(x=>x.ev?`<li class="ev"><span class="evi">${I(x.type=="o"?"up":"trophy")}</span><span>${esc(evText(x))}</span><span class="mute">${tm(x.t)}</span></li>`:`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל${st(x)}${nt(x)}</span><span class="mute">${tm(x.t)}</span></li>`).join("")||'<li class="mute">שקט פה... תפתחו בירה!</li>';
  if(view=="me")renderMe(mine,sk);
 }
 function renderMe(mine,sk){
@@ -248,14 +258,14 @@ function renderMe(mine,sk){
  const rr=Object.entries(R).map(([k,a])=>[k,a.reduce((s,v)=>s+v,0)/a.length,a.length]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
  $("ratings").innerHTML=rr.length?rr.map(([k,v,n],i)=>`<div class="rt"><span>${esc(k)}${i==0&&rr.length>1?'<span class="pill">${I("heart","f")} האהובה</span>':""}${i==rr.length-1&&rr.length>1?'<span class="pill low">הכי פחות</span>':""}</span><b>${v.toFixed(1)}</b><div class="bar"><i style="width:${v*10}%"></i></div><small>ממוצע מתוך 10 · ${n} ${n==1?"דירוג":"דירוגים"}</small></div>`).join(""):'<p class="mute">עוד לא דירגת. בפעם הבאה שאתה מוסיף בירה, גרור את העיגול, או דרג בירות קודמות בהיסטוריה למטה.</p>';
  $("kinds").innerHTML=bars(by(mine,"type"));
- $("hist").innerHTML=mine.slice(0,60).map(x=>`<li><span>${esc(x.type)} · ${x.ml} מ״ל<br><span class="mute">${new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}</span><br><button type="button" class="sc ${sc(x)?"":"none"}" data-id="${esc(x.id)}">${sc(x)?I("star","f")+" "+sc(x).toFixed(1):I("plus")+" דרג"}</button></span><button data-d="${esc(x.id)}" aria-label="מחק">${I("trash")}</button></li>`).join("")||'<li class="mute">עוד לא רשמת כלום</li>';
+ $("hist").innerHTML=mine.slice(0,60).map(x=>`<li><span>${esc(x.type)} · ${x.ml} מ״ל<br><span class="mute">${new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}</span><br><button type="button" class="sc ${sc(x)?"":"none"}" data-id="${esc(x.id)}">${sc(x)?I("star","f")+" "+sc(x).toFixed(1):I("plus")+" ציון"} · ${x.n?I("note")+" ערוך הערה":I("plus")+" הערה"}</button>${nt(x)}</span><button data-d="${esc(x.id)}" aria-label="מחק">${I("trash")}</button></li>`).join("")||'<li class="mute">עוד לא רשמת כלום</li>';
 }
 
 const fd=t=>new Date(t).toLocaleDateString("he-IL",{weekday:"short",day:"numeric",month:"numeric"});
 const ft=t=>new Date(t).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
 const avgS=a=>{const v=a.map(sc).filter(Boolean);return v.length?(v.reduce((s,x)=>s+x,0)/v.length).toFixed(1):""};
-const row=(b,sm,v)=>`<div class="dl"><b>${b}</b><span class="v">${v}</span>${sm?`<small>${sm}</small>`:""}</div>`;
-const drinkRows=a=>a.map(x=>row(esc(x.type),ft(x.t),`${x.ml} מ״ל${sc(x)?` · ${I("star","f")} ${sc(x).toFixed(1)}`:""}`)).join("")||'<p class="mute">אין כאן כלום עדיין</p>';
+const row=(b,sm,v,ex="")=>`<div class="dl"><b>${b}</b><span class="v">${v}</span>${sm?`<small>${sm}</small>`:""}${ex}</div>`;
+const drinkRows=a=>a.map(x=>row(esc(x.type),ft(x.t),`${x.ml} מ״ל${sc(x)?` · ${I("star","f")} ${sc(x).toFixed(1)}`:""}`,nt(x))).join("")||'<p class="mute">אין כאן כלום עדיין</p>';
 const summ=a=>`<div class="dsum"><div><b>${L(sum(a))}</b><span>ליטר</span></div><div><b>${a.length}</b><span>בירות</span></div><div><b>${avgS(a)||"—"}</b><span>ציון ממוצע</span></div></div>`;
 function groupDays(a){const g={};for(const x of a){const k=day0(x.t);(g[k]??=[]).push(x)}return Object.entries(g).map(([k,v])=>[+k,v]).sort((a,b)=>b[0]-a[0])}
 const dayRows=(gs,mark)=>gs.map(([d,v])=>row(fd(d),`${v.length} ${v.length==1?"בירה":"בירות"} · ${[...new Set(v.map(x=>x.type))].map(esc).join(", ")}`,`${L(sum(v))} ל׳`)).join("")||'<p class="mute">אין כאן כלום עדיין</p>';
@@ -291,7 +301,7 @@ function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)re
  let f=0;(function d(){x.clearRect(0,0,W,H);for(const p of ps){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}if(++f<200)requestAnimationFrame(d);else x.clearRect(0,0,W,H)})()}
 function announce(){const ev=events();if(seen){for(const e of ev)if(!seen.has(e.k)&&Date.now()-e.t<120000){toast({m:evText(e),i:e.type=="o"?"up":"trophy"});if(e.type=="l")confetti()}}seen=new Set(ev.map(e=>e.k))}
 const getMl=()=>{if(size!="c")return+size;const v=Math.round(+$("cml").value);if(!(v>0&&v<=5000)){$("st").textContent="כתוב כמות בין 1 ל-5000 מ״ל";$("cml").focus();return 0}return v};
-async function add(type,ml){type=type.trim();if(!type||!me||!ml)return;$("st").textContent="שומר...";const d={name:me,type,ml:+ml,t:Date.now()};if(rate)d.s=rate;clearRate();
+async function add(type,ml){type=type.trim();if(!type||!me||!ml)return;$("st").textContent="שומר...";const d={name:me,type,ml:+ml,t:Date.now()};if(rate)d.s=rate;const nn=$("note").value.trim().slice(0,200);if(nn)d.n=nn;$("note").value="";clearRate();
  try{await addDoc(col,d);$("st").innerHTML=I("check")+" נשמר, לחיים!"}catch(e){$("st").textContent="השמירה נכשלה: "+e.message}}
 $("f").onsubmit=e=>{e.preventDefault();const m=getMl();if(!m)return;add($("type").value,m);$("type").value=""};
 $("recent").onclick=e=>{const b=e.target.closest("button");if(b){const m=getMl();if(m)add(b.dataset.t,m)}};
