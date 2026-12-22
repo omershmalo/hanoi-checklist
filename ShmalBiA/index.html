@@ -74,6 +74,14 @@ nav button span{display:block;font-size:22px;line-height:1}
 #login form{background:var(--card);color:var(--ink);padding:28px 22px;border-radius:26px;width:min(380px,100%);display:grid;gap:12px;text-align:center;box-shadow:0 20px 50px #5a32004d}
 #login .e{font-size:64px;line-height:1}#login h1{margin:0;font-size:34px}
 [hidden]{display:none!important}
+.stars{display:flex;gap:2px;align-items:center;direction:ltr;justify-content:flex-end}
+.stars button{width:auto;min-height:44px;min-width:44px;border:0;background:none;font-size:30px;line-height:1;padding:0;color:var(--line);filter:grayscale(1)}
+.stars button.on{color:var(--amber);filter:none}
+.rate{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mini{display:flex;direction:ltr;gap:0}.mini button{min-width:30px;min-height:34px;font-size:18px;padding:0;color:var(--line)}.mini button.on{color:var(--amber)}
+.rt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.rt:last-child{border:0}
+.rt b{font-size:20px;color:var(--amber);font-family:"Secular One"}.rt small{color:var(--mute);grid-column:1/-1}
+.pill{display:inline-block;font-size:12px;border-radius:99px;padding:0 8px;margin-inline-start:6px;background:var(--amber);color:var(--brown);font-weight:700}.pill.low{background:var(--soft);color:var(--mute)}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
 #toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-160%);transition:transform .35s cubic-bezier(.2,1.4,.4,1);background:var(--brown);color:var(--gold);padding:12px 20px;border-radius:16px;font-weight:700;z-index:41;width:max-content;max-width:92vw;text-align:center;box-shadow:0 10px 30px #0005}
 #toast.on{transform:translate(-50%,0)}
@@ -91,6 +99,7 @@ nav button span{display:block;font-size:22px;line-height:1}
 <form id="f" class="g"><input id="type" class="full" placeholder="סוג בירה, למשל גולדסטאר" required list="types" maxlength="40"><datalist id="types"></datalist>
 <div class="sizes full" id="sizes"></div>
 <input id="cml" class="full" type="number" inputmode="numeric" min="1" max="5000" placeholder="כמה מ״ל? למשל 700" hidden>
+<div class="rate full"><span>איך היא? <span class="mute">(לא חובה)</span></span><div class="stars" id="stars"></div></div>
 <button class="go full">הוסף לחשבון 🍻</button></form><p class="st" id="st">מתחבר...</p></section>
 <section class="card"><h2>הטבלה</h2><div class="tabs" id="tabs"></div><div id="board"></div></section>
 <section class="card"><h2>מה קורה</h2><ul id="feed"></ul></section>
@@ -100,6 +109,7 @@ nav button span{display:block;font-size:22px;line-height:1}
 <section class="card"><h2 id="meTitle">הנתונים שלי</h2><div class="tiles" id="tiles"></div></section>
 <section class="card"><h2>12 השבועות האחרונים</h2><p class="sub">ליטרים בשבוע</p><div class="chart" id="chart"></div></section>
 <section class="card"><h2>לוח שתייה</h2><p class="sub">5 השבועות האחרונים · ככל שכהה יותר, שתית יותר</p><div class="cal" id="cal"></div></section>
+<section class="card"><h2>הדירוגים שלי</h2><p class="sub">ממוצע הכוכבים שנתת לכל בירה</p><div id="ratings"></div></section>
 <section class="card"><h2>הבירות שלי</h2><div id="kinds"></div></section>
 <section class="card"><h2>היסטוריה</h2><ul id="hist"></ul></section>
 <button id="out" style="margin-top:14px;background:none">החלף משתמש</button>
@@ -109,13 +119,14 @@ nav button span{display:block;font-size:22px;line-height:1}
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,addDoc,deleteDoc,updateDoc,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyAJd1jx42_Nn4-Z_MwZ7dDcjLlZDgqUS2o",authDomain:"shmalbia.firebaseapp.com",projectId:"shmalbia",storageBucket:"shmalbia.firebasestorage.app",messagingSenderId:"228895136705",appId:"1:228895136705:web:d0314a402f99ed805cad40"});
 const fs=getFirestore(app),col=collection(fs,"drinks");
 const P=[["day","היום"],["week","השבוע"],["month","החודש"],["year","השנה"],["all","תמיד"]];
 const S=[["330","בקבוק","330"],["500","חצי","500"],["568","פיינט","568"],["400","כוס","400"],["1000","ליטר","1000"],["c","אחר","✏️"]];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const L=ml=>(+(ml/1000).toFixed(2)).toString();
+let rate=0;
 let me=localStorage.getItem("beerName")||"",period="day",all=[],size=localStorage.getItem("beerSize")||"500",view="home";
 $("bubs").innerHTML=Array.from({length:12},(_,i)=>{const z=4+Math.random()*10;return`<i class="bub" style="width:${z}px;height:${z}px;left:${Math.random()*100}%;animation-delay:${-Math.random()*7}s;animation-duration:${5+Math.random()*5}s"></i>`}).join("");
 const showLogin=()=>{$("login").hidden=!!me;$("who").textContent=me?"היי "+me+" 👋":""};showLogin();
@@ -136,6 +147,10 @@ $("tabs").innerHTML=P.map(([k,n])=>`<button data-p="${k}">${n}</button>`).join("
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b){period=b.dataset.p;render()}};
 const medal=i=>["🥇","🥈","🥉"][i]||i+1;
 const bars=(obj,hl,extra)=>{const r=Object.entries(obj).sort((a,b)=>b[1]-a[1]),m=r[0]?.[1]||1;return r.length?r.map(([k,v],i)=>`<div class="row ${k==hl?"me":""}"><span class="rk">${medal(i)}</span><span class="nm">${esc(k)}${extra?extra(k):""}</span><span class="v">${L(v)} ל׳</span><div class="bar"><i style="width:${Math.max(v/m*100,2)}%"></i></div></div>`).join(""):'<p class="mute">עוד אין פה כלום. מי פותח ראשון? 🍺</p>'};
+const starsHTML=(v,cls)=>[1,2,3,4,5].map(i=>`<button type="button" class="${i<=v?"on":""}" data-r="${i}" aria-label="${i} כוכבים">★</button>`).join("");
+const paintStars=()=>{$("stars").innerHTML=starsHTML(rate)};paintStars();
+$("stars").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=+b.dataset.r;rate=rate==v?0:v;paintStars()};
+const st=v=>v?" · "+"★".repeat(v):"";
 function render(){
  const mine=all.filter(x=>x.name==me),sk=streaks(mine),today=sum(inP(mine,"day"));
  $("hero").innerHTML=`${L(today)}<small>ליטר היום · ${L(sum(inP(mine,"week")))} השבוע</small>`;
@@ -149,7 +164,7 @@ function render(){
  $("recent").innerHTML=types.slice(0,8).map(t=>`<button type="button" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("");
  const ev=events().map(e=>({...e,ev:1})),items=[...all.slice(0,40),...ev].sort((a,b)=>b.t-a.t||(b.ev?1:-1)).slice(0,50);
  const tm=t=>new Date(t).toLocaleString("he-IL",{weekday:"short",hour:"2-digit",minute:"2-digit"});
- $("feed").innerHTML=items.map(x=>x.ev?`<li class="ev"><span>${esc(evText(x))}</span><span class="mute">${tm(x.t)}</span></li>`:`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל</span><span class="mute">${tm(x.t)}</span></li>`).join("")||'<li class="mute">שקט פה... תפתחו בירה!</li>';
+ $("feed").innerHTML=items.map(x=>x.ev?`<li class="ev"><span>${esc(evText(x))}</span><span class="mute">${tm(x.t)}</span></li>`:`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל${st(x.r)}</span><span class="mute">${tm(x.t)}</span></li>`).join("")||'<li class="mute">שקט פה... תפתחו בירה!</li>';
  if(view=="me")renderMe(mine,sk);
 }
 function renderMe(mine,sk){
@@ -163,8 +178,11 @@ function renderMe(mine,sk){
  const c0=new Date(w0-4*7*864e5),td=dkey(Date.now());let h=["א","ב","ג","ד","ה","ו","ש"].map(x=>`<span class="h">${x}</span>`).join("");
  for(let i=0;i<35;i++){const d=new Date(c0);d.setDate(d.getDate()+i);const k=dkey(d),v=byDay[k]||0,l=v?v<1000?1:v<2000?2:3:0;h+=`<span class="${l?"l"+l:""} ${k==td?"today":""}" title="${L(v)} ל׳">${d>new Date()?"":d.getDate()}</span>`}
  $("cal").innerHTML=h;
+ const R={};for(const x of mine)if(x.r>=1&&x.r<=5){(R[x.type]??=[]).push(x.r)}
+ const rr=Object.entries(R).map(([k,a])=>[k,a.reduce((s,v)=>s+v,0)/a.length,a.length]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
+ $("ratings").innerHTML=rr.length?rr.map(([k,v,n],i)=>`<div class="rt"><span>${esc(k)}${i==0&&rr.length>1?'<span class="pill">האהובה 💛</span>':""}${i==rr.length-1&&rr.length>1?'<span class="pill low">הכי פחות</span>':""}</span><b>${v.toFixed(1)} ★</b><small>${"★".repeat(Math.round(v))}${"☆".repeat(5-Math.round(v))} · ${n} ${n==1?"דירוג":"דירוגים"}</small></div>`).join(""):'<p class="mute">עוד לא דירגת. בפעם הבאה שאתה מוסיף בירה, תן לה כוכבים, או דרג בירות קודמות בהיסטוריה למטה 👇</p>';
  $("kinds").innerHTML=bars(by(mine,"type"));
- $("hist").innerHTML=mine.slice(0,60).map(x=>`<li><span>${esc(x.type)} · ${x.ml} מ״ל<br><span class="mute">${new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}</span></span><button data-d="${esc(x.id)}" aria-label="מחק">🗑️</button></li>`).join("")||'<li class="mute">עוד לא רשמת כלום</li>';
+ $("hist").innerHTML=mine.slice(0,60).map(x=>`<li><span>${esc(x.type)} · ${x.ml} מ״ל<br><span class="mute">${new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}</span><span class="mini" data-id="${esc(x.id)}">${starsHTML(x.r||0)}</span></span><button data-d="${esc(x.id)}" aria-label="מחק">🗑️</button></li>`).join("")||'<li class="mute">עוד לא רשמת כלום</li>';
 }
 function events(){const tot={},out=[];
  for(const x of all.filter(x=>x.t>=start("day")).slice().reverse()){const n=x.name,b=tot[n]||0,a=b+x.ml;
@@ -179,11 +197,12 @@ function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)re
  let f=0;(function d(){x.clearRect(0,0,W,H);for(const p of ps){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}if(++f<200)requestAnimationFrame(d);else x.clearRect(0,0,W,H)})()}
 function announce(){const ev=events();if(seen){for(const e of ev)if(!seen.has(e.k)&&Date.now()-e.t<120000){toast(evText(e));if(e.type=="l")confetti()}}seen=new Set(ev.map(e=>e.k))}
 const getMl=()=>{if(size!="c")return+size;const v=Math.round(+$("cml").value);if(!(v>0&&v<=5000)){$("st").textContent="כתוב כמות בין 1 ל-5000 מ״ל";$("cml").focus();return 0}return v};
-async function add(type,ml){type=type.trim();if(!type||!me||!ml)return;$("st").textContent="שומר...";
- try{await addDoc(col,{name:me,type,ml:+ml,t:Date.now()});$("st").textContent="נשמר ✓ לחיים! 🍻"}catch(e){$("st").textContent="השמירה נכשלה: "+e.message}}
+async function add(type,ml){type=type.trim();if(!type||!me||!ml)return;$("st").textContent="שומר...";const d={name:me,type,ml:+ml,t:Date.now()};if(rate)d.r=rate;rate=0;paintStars();
+ try{await addDoc(col,d);$("st").textContent="נשמר ✓ לחיים! 🍻"}catch(e){$("st").textContent="השמירה נכשלה: "+e.message}}
 $("f").onsubmit=e=>{e.preventDefault();const m=getMl();if(!m)return;add($("type").value,m);$("type").value=""};
 $("recent").onclick=e=>{const b=e.target.closest("button");if(b){const m=getMl();if(m)add(b.dataset.t,m)}};
-$("hist").onclick=e=>{const b=e.target.closest("button[data-d]");if(b)deleteDoc(doc(fs,"drinks",b.dataset.d))};
+$("hist").onclick=e=>{const b=e.target.closest("button[data-d]");if(b)return deleteDoc(doc(fs,"drinks",b.dataset.d));
+ const s=e.target.closest("button[data-r]"),m=s?.closest(".mini");if(!m)return;const x=all.find(y=>y.id==m.dataset.id);if(!x)return;const v=+s.dataset.r;updateDoc(doc(fs,"drinks",x.id),{r:x.r==v?0:v})};
 render();
 onSnapshot(col,s=>{all=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name&&x.ml&&x.t).sort((a,b)=>b.t-a.t);if(!/נשמר|שומר/.test($("st").textContent))$("st").textContent="מחובר ✓";announce();render()},e=>$("st").textContent="שגיאה: "+e.message);
 </script></body></html>
