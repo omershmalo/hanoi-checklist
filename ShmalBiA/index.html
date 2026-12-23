@@ -79,6 +79,21 @@ nav button span{display:block;font-size:22px;line-height:1}
 textarea{font:inherit;font-size:16px;width:100%;min-height:76px;border-radius:14px;border:1.5px solid var(--line);padding:10px 14px;background:var(--bg);color:var(--ink);resize:vertical}
 textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .dl .nt{grid-column:1/-1}
+.phb{display:flex;gap:10px;align-items:center}
+.phbtn{width:auto;flex:none;display:inline-flex;gap:8px;align-items:center;background:var(--soft);border:0;font-weight:500;padding:0 16px}
+.phprev{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;flex:none}
+.phprev img{width:100%;height:100%;object-fit:cover;display:block}
+.phprev button{position:absolute;top:2px;left:2px;width:24px;min-height:24px;height:24px;border-radius:50%;padding:0;border:0;background:#000a;color:#fff;display:grid;place-items:center}
+.phprev button .ic{width:14px;height:14px}
+img.ph{width:100%;max-width:260px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;margin-top:6px;background:var(--soft);cursor:zoom-in}
+.dl img.ph{grid-column:1/-1}
+#pv{position:fixed;inset:0;background:#000e;z-index:50;display:grid;place-items:center;padding:16px}
+#pv img{max-width:100%;max-height:100%;border-radius:12px}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;background:none;border-width:0 0 1px;border-radius:0;text-align:start;min-height:0;font:inherit;color:inherit;cursor:pointer}
+.gl:last-child{border:0}.gl b{font-weight:700}.gl .v{font-family:"Secular One";font-size:22px;color:var(--amber)}
+.gl small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.gl .bar{grid-column:1/-1;height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:4px}.gl .bar i{display:block;height:100%;background:var(--amber)}
+.gl .nm{display:flex;gap:8px;align-items:center}
 .ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 .ic.f{fill:currentColor}
 .medal{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft);color:var(--mute)}
@@ -142,6 +157,8 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></symbol>
 </defs></svg>
 <canvas id="cf"></canvas><div id="toast" role="status"></div>
@@ -158,12 +175,20 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 <input id="cml" class="full" type="number" inputmode="numeric" min="1" max="5000" placeholder="כמה מ״ל? למשל 700" hidden>
 <div class="rate full"><div class="rh"><span><b>איך היא?</b> <span class="mute">גרור את העיגול · לא חובה</span></span><span class="score off" id="sv">—</span></div>
 <input type="range" class="rng off" id="rg" min="1" max="10" step="0.1" value="7" aria-label="ציון 1 עד 10"><div class="ends"><span>1 · גרוע</span><button type="button" class="clr" id="rclr" hidden>בלי ציון</button><span>10 · מושלם</span></div></div>
+<div class="phb full"><label class="phbtn" style="min-height:50px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-cam"/></svg> צלם / הוסף תמונה<input type="file" accept="image/*" id="phin" hidden></label><div class="phprev" id="phpv" hidden><img alt=""><button type="button" aria-label="הסר תמונה"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 <textarea id="note" class="full" maxlength="200" rows="2" placeholder="הערה על הבירה (לא חובה), למשל: מרירה, טובה מהחבית"></textarea>
 <button class="go full"><svg class="ic"><use href="#i-plus"/></svg> הוסף לחשבון</button></form><p class="st" id="st">מתחבר...</p></section>
 <section class="card"><h2>הטבלה</h2><div class="tabs" id="tabs"></div><div id="board"></div></section>
 <section class="card"><h2>מה קורה</h2><ul id="feed"></ul></section>
 </div>
 
+<div id="v-group" hidden>
+<section class="card"><h2>הקבוצה במספרים</h2><div class="tiles" id="gtiles"></div></section>
+<section class="card"><h2>12 השבועות האחרונים</h2><p class="sub">ליטרים של כל הקבוצה בשבוע</p><div class="chart" id="gchart"></div></section>
+<section class="card"><h2>דירוג הבירות</h2><p class="sub">ציון ממוצע של כל החבר׳ה · לחץ על בירה לפירוט</p><div id="granks"></div></section>
+<section class="card"><h2>הכי נשתות</h2><p class="sub">לפי ליטרים · לחץ לפירוט</p><div id="gpop"></div></section>
+<section class="card"><h2>החבר׳ה</h2><p class="sub">לחץ על מישהו לראות את הנתונים שלו</p><div id="gppl"></div></section>
+</div>
 <div id="v-me" hidden>
 <section class="card"><h2 id="meTitle">הנתונים שלי</h2><div class="tiles" id="tiles"></div></section>
 <section class="card"><h2>12 השבועות האחרונים</h2><p class="sub">ליטרים בשבוע</p><div class="chart" id="chart"></div></section>
@@ -176,14 +201,16 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 </main>
 <div id="sheet" hidden><div><h2 id="shT">ציון והערה</h2><p class="mute" id="shS"></p><div class="rate"><div class="rh"><span class="mute">גרור את העיגול · לא חובה</span><span class="score" id="sv2">7.0</span></div>
 <input type="range" class="rng" id="rg2" min="1" max="10" step="0.1" value="7" aria-label="ציון 1 עד 10"><div class="ends"><span>1 · גרוע</span><span>10 · מושלם</span></div></div>
+<div class="phb" style="margin-top:12px"><label class="phbtn" style="min-height:44px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-cam"/></svg> <span id="ph2l">הוסף תמונה</span><input type="file" accept="image/*" id="phin2" hidden></label><div class="phprev" id="phpv2" hidden><img alt=""><button type="button" aria-label="הסר תמונה"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 <textarea id="shN" maxlength="200" rows="3" placeholder="הערה (לא חובה)" style="margin-top:12px"></textarea>
 <div class="g" style="margin-top:14px"><button type="button" id="shClr">מחק ציון</button><button type="button" class="go" id="shOk">שמור</button></div></div></div>
-<nav><button data-v="home" aria-current="true"><span><svg class="ic"><use href="#i-beer"/></svg></span>הבר</button><button data-v="me"><span><svg class="ic"><use href="#i-chart"/></svg></span>אני</button></nav>
+<nav><button data-v="home" aria-current="true"><span><svg class="ic"><use href="#i-beer"/></svg></span>הבר</button><button data-v="group"><span><svg class="ic"><use href="#i-users"/></svg></span>הקבוצה</button><button data-v="me"><span><svg class="ic"><use href="#i-chart"/></svg></span>אני</button></nav>
+<div id="pv" hidden><img alt="תמונת בירה"></div>
 <div id="det" hidden><div><div class="dh"><div><h2 id="dT"></h2><p id="dS"></p></div><button type="button" class="xb" id="dX" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="db" id="dB"></div></div></div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,collection,addDoc,deleteDoc,updateDoc,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,addDoc,deleteDoc,updateDoc,setDoc,getDoc,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyAJd1jx42_Nn4-Z_MwZ7dDcjLlZDgqUS2o",authDomain:"shmalbia.firebaseapp.com",projectId:"shmalbia",storageBucket:"shmalbia.firebasestorage.app",messagingSenderId:"228895136705",appId:"1:228895136705:web:d0314a402f99ed805cad40"});
 const fs=getFirestore(app),col=collection(fs,"drinks");
 const P=[["day","היום"],["week","השבוע"],["month","החודש"],["year","השנה"],["all","תמיד"]];
@@ -197,7 +224,7 @@ $("bubs").innerHTML=Array.from({length:12},(_,i)=>{const z=4+Math.random()*10;re
 const showLogin=()=>{$("login").hidden=!!me;$("who").textContent=me?"היי "+me:""};showLogin();
 $("lf").onsubmit=e=>{e.preventDefault();me=$("nm").value.trim();if(!me)return;localStorage.setItem("beerName",me);showLogin();render()};
 $("out").onclick=()=>{me="";localStorage.removeItem("beerName");$("nm").value="";showLogin()};
-document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-current",x==b);$("v-home").hidden=view!="home";$("v-me").hidden=view!="me";scrollTo(0,0);render()};
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-current",x==b);$("v-home").hidden=view!="home";$("v-me").hidden=view!="me";$("v-group").hidden=view!="group";scrollTo(0,0);render()};
 $("sizes").innerHTML=S.map(([v,n,m])=>`<button type="button" data-s="${v}"><b>${v=="c"?I("pen"):m}</b>${n}</button>`).join("");
 const paintSize=()=>{for(const b of $("sizes").children)b.setAttribute("aria-pressed",b.dataset.s==size);$("cml").hidden=size!="c"};paintSize();
 $("sizes").onclick=e=>{const b=e.target.closest("button");if(!b)return;size=b.dataset.s;try{localStorage.setItem("beerSize",size)}catch{}paintSize();if(size=="c")$("cml").focus()};
@@ -221,9 +248,9 @@ const clearRate=()=>{rate=0;rg.value=7;rg.classList.add("off");$("sv").classList
 $("rclr").onclick=clearRate;
 let shX=null,shT=false;const rg2=$("rg2");rg2.oninput=()=>{shT=true;rg2.classList.remove("off");$("sv2").classList.remove("off");paintR(rg2,$("sv2"),rg2.value)};
 rg2.onpointerdown=()=>{if(!shT)rg2.oninput()};
-const openSheet=x=>{shX=x;shT=!!sc(x);rg2.classList.toggle("off",!shT);$("shN").value=x.n||"";$("shT").textContent=x.type;$("shS").textContent=x.ml+" מ״ל · "+new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});rg2.value=sc(x)||7;paintR(rg2,$("sv2"),rg2.value);$("sv2").classList.toggle("off",!shT);if(!shT)$("sv2").textContent="—";$("shClr").hidden=!sc(x);$("sheet").hidden=false};
+const openSheet=x=>{shX=x;shT=!!sc(x);rg2.classList.toggle("off",!shT);$("shN").value=x.n||"";$("shT").textContent=x.type;$("shS").textContent=x.ml+" מ״ל · "+new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});rg2.value=sc(x)||7;paintR(rg2,$("sv2"),rg2.value);$("sv2").classList.toggle("off",!shT);if(!shT)$("sv2").textContent="—";$("shClr").hidden=!sc(x);$("sheet").hidden=false;sheetPhoto(x)};
 $("sheet").onclick=e=>{if(e.target.id=="sheet")$("sheet").hidden=true};
-$("shOk").onclick=()=>{if(shX)updateDoc(doc(fs,"drinks",shX.id),{s:shT?+(+rg2.value).toFixed(1):0,r:0,n:$("shN").value.trim().slice(0,200)});$("sheet").hidden=true};
+$("shOk").onclick=()=>{const x=shX;if(x){updateDoc(doc(fs,"drinks",x.id),{s:shT?+(+rg2.value).toFixed(1):0,r:0,n:$("shN").value.trim().slice(0,200)});savePhoto2(x).catch(e=>toast({m:"התמונה לא נשמרה: "+e.message,i:"x"}))}$("sheet").hidden=true};
 $("shClr").onclick=()=>{shT=false;rg2.value=7;rg2.classList.add("off");paintR(rg2,$("sv2"),7);$("sv2").classList.add("off");$("sv2").textContent="—";$("shClr").hidden=true};
 const nt=x=>x.n?`<span class="nt">${I("note")}${esc(x.n)}</span>`:"";
 const st=x=>sc(x)?` · ${I("star","f")} ${sc(x).toFixed(1)}`:"";
@@ -240,8 +267,10 @@ function render(){
  $("recent").innerHTML=types.slice(0,8).map(t=>`<button type="button" data-t="${esc(t)}">${I("plus")} ${esc(t)}</button>`).join("");
  const ev=events().map(e=>({...e,ev:1})),items=[...all.slice(0,40),...ev].sort((a,b)=>b.t-a.t||(b.ev?1:-1)).slice(0,50);
  const tm=t=>new Date(t).toLocaleString("he-IL",{weekday:"short",hour:"2-digit",minute:"2-digit"});
- $("feed").innerHTML=items.map(x=>x.ev?`<li class="ev"><span class="evi">${I(x.type=="o"?"up":"trophy")}</span><span>${esc(evText(x))}</span><span class="mute">${tm(x.t)}</span></li>`:`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל${st(x)}${nt(x)}</span><span class="mute">${tm(x.t)}</span></li>`).join("")||'<li class="mute">שקט פה... תפתחו בירה!</li>';
+ $("feed").innerHTML=items.map(x=>x.ev?`<li class="ev"><span class="evi">${I(x.type=="o"?"up":"trophy")}</span><span>${esc(evText(x))}</span><span class="mute">${tm(x.t)}</span></li>`:`<li><span><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.ml} מ״ל${st(x)}${nt(x)}${phImg(x)}</span><span class="mute">${tm(x.t)}</span></li>`).join("")||'<li class="mute">שקט פה... תפתחו בירה!</li>';
  if(view=="me")renderMe(mine,sk);
+ if(view=="group")renderGroup();
+ loadPhotos();
 }
 function renderMe(mine,sk){
  $("meTitle").textContent="הנתונים של "+me;
@@ -258,14 +287,14 @@ function renderMe(mine,sk){
  const rr=Object.entries(R).map(([k,a])=>[k,a.reduce((s,v)=>s+v,0)/a.length,a.length]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
  $("ratings").innerHTML=rr.length?rr.map(([k,v,n],i)=>`<div class="rt"><span>${esc(k)}${i==0&&rr.length>1?'<span class="pill">${I("heart","f")} האהובה</span>':""}${i==rr.length-1&&rr.length>1?'<span class="pill low">הכי פחות</span>':""}</span><b>${v.toFixed(1)}</b><div class="bar"><i style="width:${v*10}%"></i></div><small>ממוצע מתוך 10 · ${n} ${n==1?"דירוג":"דירוגים"}</small></div>`).join(""):'<p class="mute">עוד לא דירגת. בפעם הבאה שאתה מוסיף בירה, גרור את העיגול, או דרג בירות קודמות בהיסטוריה למטה.</p>';
  $("kinds").innerHTML=bars(by(mine,"type"));
- $("hist").innerHTML=mine.slice(0,60).map(x=>`<li><span>${esc(x.type)} · ${x.ml} מ״ל<br><span class="mute">${new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}</span><br><button type="button" class="sc ${sc(x)?"":"none"}" data-id="${esc(x.id)}">${sc(x)?I("star","f")+" "+sc(x).toFixed(1):I("plus")+" ציון"} · ${x.n?I("note")+" ערוך הערה":I("plus")+" הערה"}</button>${nt(x)}</span><button data-d="${esc(x.id)}" aria-label="מחק">${I("trash")}</button></li>`).join("")||'<li class="mute">עוד לא רשמת כלום</li>';
+ $("hist").innerHTML=mine.slice(0,60).map(x=>`<li><span>${esc(x.type)} · ${x.ml} מ״ל<br><span class="mute">${new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}</span><br><button type="button" class="sc ${sc(x)?"":"none"}" data-id="${esc(x.id)}">${sc(x)?I("star","f")+" "+sc(x).toFixed(1):I("plus")+" ציון"} · ${x.n?I("note")+" ערוך הערה":I("plus")+" הערה"}${x.p?"":" · "+I("cam")}</button>${nt(x)}${phImg(x)}</span><button data-d="${esc(x.id)}" aria-label="מחק">${I("trash")}</button></li>`).join("")||'<li class="mute">עוד לא רשמת כלום</li>';
 }
 
 const fd=t=>new Date(t).toLocaleDateString("he-IL",{weekday:"short",day:"numeric",month:"numeric"});
 const ft=t=>new Date(t).toLocaleString("he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
 const avgS=a=>{const v=a.map(sc).filter(Boolean);return v.length?(v.reduce((s,x)=>s+x,0)/v.length).toFixed(1):""};
 const row=(b,sm,v,ex="")=>`<div class="dl"><b>${b}</b><span class="v">${v}</span>${sm?`<small>${sm}</small>`:""}${ex}</div>`;
-const drinkRows=a=>a.map(x=>row(esc(x.type),ft(x.t),`${x.ml} מ״ל${sc(x)?` · ${I("star","f")} ${sc(x).toFixed(1)}`:""}`,nt(x))).join("")||'<p class="mute">אין כאן כלום עדיין</p>';
+const drinkRows=a=>a.map(x=>row(esc(x.type),ft(x.t),`${x.ml} מ״ל${sc(x)?` · ${I("star","f")} ${sc(x).toFixed(1)}`:""}`,nt(x)+phImg(x))).join("")||'<p class="mute">אין כאן כלום עדיין</p>';
 const summ=a=>`<div class="dsum"><div><b>${L(sum(a))}</b><span>ליטר</span></div><div><b>${a.length}</b><span>בירות</span></div><div><b>${avgS(a)||"—"}</b><span>ציון ממוצע</span></div></div>`;
 function groupDays(a){const g={};for(const x of a){const k=day0(x.t);(g[k]??=[]).push(x)}return Object.entries(g).map(([k,v])=>[+k,v]).sort((a,b)=>b[0]-a[0])}
 const dayRows=(gs,mark)=>gs.map(([d,v])=>row(fd(d),`${v.length} ${v.length==1?"בירה":"בירות"} · ${[...new Set(v.map(x=>x.type))].map(esc).join(", ")}`,`${L(sum(v))} ל׳`)).join("")||'<p class="mute">אין כאן כלום עדיין</p>';
@@ -288,6 +317,56 @@ $("tiles").onclick=e=>{const b=e.target.closest("button[data-k]");if(b)openDet(b
 $("dX").onclick=()=>$("det").hidden=true;
 $("det").onclick=e=>{if(e.target.id=="det")$("det").hidden=true};
 addEventListener("keydown",e=>{if(e.key=="Escape"){$("det").hidden=true;$("sheet").hidden=true}});
+
+const phCache={};
+const phImg=x=>x.p?`<img class="ph" data-ph="${esc(x.id)}" alt="${esc(x.type)}" loading="lazy">`:"";
+async function loadPhotos(){for(const im of document.querySelectorAll("img.ph[data-ph]:not([src])")){const id=im.dataset.ph;
+ if(!(id in phCache))phCache[id]=getDoc(doc(fs,"photos",id)).then(d=>d.exists()?d.data().d:"").catch(()=>"");
+ const u=await phCache[id];if(typeof u=="string"&&u.startsWith("data:image/"))im.src=u;else{delete phCache[id];im.remove()}}}
+document.addEventListener("click",e=>{const im=e.target.closest("img.ph[src]");if(im){$("pv").querySelector("img").src=im.src;$("pv").hidden=false}});
+$("pv").onclick=()=>$("pv").hidden=true;
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.72,d=c.toDataURL("image/jpeg",q);while(d.length>500000&&q>.3){q-=.12;d=c.toDataURL("image/jpeg",q)}ok(d)};im.onerror=()=>no(new Error("לא הצלחתי לקרוא את התמונה"));im.src=u})}
+let photo="",photo2=null;
+const showPrev=(box,d)=>{box.hidden=!d;if(d)box.querySelector("img").src=d};
+$("phin").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("st").textContent="מכין תמונה...";try{photo=await shrink(f);showPrev($("phpv"),photo);$("st").textContent="התמונה מוכנה, תוסיף את הבירה"}catch(er){$("st").textContent=er.message}};
+$("phpv").querySelector("button").onclick=()=>{photo="";showPrev($("phpv"),"")};
+$("phin2").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{photo2=await shrink(f);showPrev($("phpv2"),photo2);$("ph2l").textContent="החלף תמונה"}catch{}};
+$("phpv2").querySelector("button").onclick=()=>{photo2="";showPrev($("phpv2"),"");$("ph2l").textContent="הוסף תמונה"};
+async function sheetPhoto(x){photo2=null;showPrev($("phpv2"),"");$("ph2l").textContent=x.p?"החלף תמונה":"הוסף תמונה";if(x.p){if(!(x.id in phCache))phCache[x.id]=getDoc(doc(fs,"photos",x.id)).then(d=>d.exists()?d.data().d:"").catch(()=>"");const u=await phCache[x.id];if(shX==x&&u)showPrev($("phpv2"),u)}}
+async function savePhoto2(x){if(photo2===null)return;if(photo2){await setDoc(doc(fs,"photos",x.id),{d:photo2});phCache[x.id]=Promise.resolve(photo2);await updateDoc(doc(fs,"drinks",x.id),{p:1})}else{await deleteDoc(doc(fs,"photos",x.id)).catch(()=>{});delete phCache[x.id];await updateDoc(doc(fs,"drinks",x.id),{p:0})}}
+function showDet(T,S,B){$("dT").textContent=T;$("dS").textContent=S;$("dB").innerHTML=B;$("dB").scrollTop=0;$("det").hidden=false;loadPhotos()}
+const gl=(k,v,nm,v2,sm,w)=>`<button type="button" class="gl" data-g="${k}" data-v="${esc(v)}"><span class="nm">${nm}</span><span class="v">${v2}</span>${sm?`<small>${sm}</small>`:""}${w!=null?`<div class="bar"><i style="width:${w}%"></i></div>`:""}</button>`;
+function typeStats(){const g={};for(const x of all)(g[x.type]??=[]).push(x);return Object.entries(g).map(([t,a])=>{const v=a.map(sc).filter(Boolean);return{t,a,ml:sum(a),n:a.length,avg:v.length?v.reduce((s,x)=>s+x,0)/v.length:0,rn:v.length,who:new Set(a.map(x=>x.name)).size}})}
+function renderGroup(){
+ const ts=typeStats(),ppl=[...new Set(all.map(x=>x.name))],rated=all.map(sc).filter(Boolean),gd=groupDays(all),peak=gd.slice().sort((a,b)=>sum(b[1])-sum(a[1]))[0];
+ const pop=ts.slice().sort((a,b)=>b.ml-a.ml)[0],best=ts.filter(x=>x.rn).sort((a,b)=>b.avg-a.avg||b.rn-a.rn)[0],top=ppl.map(n=>[n,sum(all.filter(x=>x.name==n))]).sort((a,b)=>b[1]-a[1])[0];
+ const T=[["hot",L(sum(all))+" ל׳","שתינו ביחד","g-total"],["",all.length,"בירות","g-beers"],["",ppl.length,"שתיינים","g-ppl"],["",rated.length?(rated.reduce((s,x)=>s+x,0)/rated.length).toFixed(1):"—","ציון ממוצע","g-rated"],["",L(sum(inP(all,"week")))+" ל׳","השבוע","g-week"],["",peak?L(sum(peak[1]))+" ל׳":"—","ערב השיא","g-peak"],["fav",best?esc(best.t):"—","הבירה עם הציון הכי גבוה","g-best"],["fav",pop?esc(pop.t):"—","הבירה הכי נשתית","g-pop"],["fav",top?esc(top[0]):"—","מלך הבירה","g-king"],["",ts.length,"סוגי בירה","g-types"]];
+ $("gtiles").innerHTML=T.map(([c,v,n,k])=>`<button type="button" class="tile ${c}" data-k="${k}">${I("chev","go2")}<span class="num">${v}</span><span>${n}</span></button>`).join("");
+ const w0=start("week"),wk=Array.from({length:12},(_,i)=>{const s=w0-(11-i)*7*864e5,e=s+7*864e5;return{s,v:sum(all.filter(x=>x.t>=s&&x.t<e))}}),mx=Math.max(...wk.map(w=>w.v),1);
+ $("gchart").innerHTML=wk.map(w=>{const d=new Date(w.s);return`<div><i style="height:${w.v/mx*100}%" ${w.v?`data-v="${L(w.v)}"`:""}></i>${d.getDate()}/${d.getMonth()+1}</div>`}).join("");
+ const rk=ts.filter(x=>x.rn).sort((a,b)=>b.avg-a.avg||b.rn-a.rn);
+ $("granks").innerHTML=rk.map((x,i)=>gl("type",x.t,`${medal(i)} ${esc(x.t)}`,x.avg.toFixed(1),`${x.rn} ${x.rn==1?"דירוג":"דירוגים"} · ${x.who} ${x.who==1?"חבר":"חברים"} · ${x.n} בירות`,x.avg*10)).join("")||'<p class="mute">עוד אף אחד לא דירג בירה.</p>';
+ const pp=ts.slice().sort((a,b)=>b.ml-a.ml),pm=pp[0]?.ml||1;
+ $("gpop").innerHTML=pp.slice(0,15).map((x,i)=>gl("type",x.t,`${medal(i)} ${esc(x.t)}`,L(x.ml)+" ל׳",`${x.n} בירות · ${x.who} ${x.who==1?"חבר":"חברים"}${x.rn?` · ציון ${x.avg.toFixed(1)}`:""}`,x.ml/pm*100)).join("")||'<p class="mute">אין עדיין בירות.</p>';
+ const pr=ppl.map(n=>{const a=all.filter(x=>x.name==n);return{n,a,ml:sum(a),sk:streaks(a).cur,avg:avgS(a)}}).sort((a,b)=>b.ml-a.ml),prm=pr[0]?.ml||1;
+ $("gppl").innerHTML=pr.map((x,i)=>gl("person",x.n,`${medal(i)} ${esc(x.n)}${x.n==me?' <span class="fl">אני</span>':""}`,L(x.ml)+" ל׳",`${x.a.length} בירות${x.avg?` · ציון ממוצע ${x.avg}`:""}${x.sk>1?` · רצף ${x.sk} ימים`:""}`,x.ml/prm*100)).join("");
+}
+function typeDet(t){const a=all.filter(x=>x.type==t),ts=typeStats().find(x=>x.t==t);if(!ts)return;
+ const per={};for(const x of a)(per[x.name]??=[]).push(x);
+ const pRows=Object.entries(per).sort((x,y)=>(+avgS(y[1])||0)-(+avgS(x[1])||0)).map(([n,b])=>row(esc(n),`${b.length} בירות · ${L(sum(b))} ל׳`,avgS(b)?`${I("star","f")} ${avgS(b)}`:"בלי ציון")).join("");
+ const notes=a.filter(x=>x.n||x.p).map(x=>row(esc(x.name),ft(x.t),sc(x)?`${I("star","f")} ${sc(x).toFixed(1)}`:"",nt(x)+phImg(x))).join("");
+ showDet(t,`${ts.rn?`ציון ממוצע ${ts.avg.toFixed(1)} מתוך 10 · `:""}${ts.who} ${ts.who==1?"חבר שתה":"חברים שתו"}`,summ(a)+`<h2 style="margin:16px 0 4px;font-size:18px">לפי חבר</h2>`+pRows+(notes?`<h2 style="margin:16px 0 4px;font-size:18px">הערות ותמונות</h2>`+notes:""))}
+function personDet(n){const a=all.filter(x=>x.name==n),sk=streaks(a),g={};for(const x of a)(g[x.type]??=[]).push(x);
+ const tRows=Object.entries(g).sort((x,y)=>sum(y[1])-sum(x[1])).map(([t,b])=>row(esc(t),`${b.length} ${b.length==1?"פעם":"פעמים"}${avgS(b)?` · ציון ${avgS(b)}`:""}`,`${L(sum(b))} ל׳`)).join("");
+ showDet(n,`רצף נוכחי ${sk.cur} · הכי ארוך ${sk.best} · ${sk.days} ימי שתייה`,summ(a)+`<h2 style="margin:16px 0 4px;font-size:18px">הבירות שלו</h2>`+tRows+`<h2 style="margin:16px 0 4px;font-size:18px">אחרונות</h2>`+drinkRows(a.slice(0,15)))}
+function gDet(k){const gd=groupDays(all),ts=typeStats();
+ if(k=="g-total"||k=="g-ppl"||k=="g-king"){const pr=[...new Set(all.map(x=>x.name))].map(n=>[n,all.filter(x=>x.name==n)]).sort((a,b)=>sum(b[1])-sum(a[1]));showDet(k=="g-king"?"מלך הבירה":"כל החבר׳ה","מי שתה כמה",summ(all)+pr.map(([n,a],i)=>row(`${i==0?I("trophy")+" ":""}${esc(n)}`,`${a.length} בירות${avgS(a)?` · ציון ממוצע ${avgS(a)}`:""}`,`${L(sum(a))} ל׳`)).join(""))}
+ else if(k=="g-beers"||k=="g-types"||k=="g-pop"){showDet(k=="g-pop"?"הכי נשתות":"כל סוגי הבירה","לפי ליטרים",summ(all)+ts.sort((a,b)=>b.ml-a.ml).map(x=>row(esc(x.t),`${x.n} בירות · ${x.who} ${x.who==1?"חבר":"חברים"}${x.rn?` · ציון ${x.avg.toFixed(1)}`:""}`,`${L(x.ml)} ל׳`)).join(""))}
+ else if(k=="g-rated"||k=="g-best"){const rk=ts.filter(x=>x.rn).sort((a,b)=>b.avg-a.avg||b.rn-a.rn);showDet("דירוג הבירות","ציון ממוצע של כל החבר׳ה",rk.map((x,i)=>row(`${i+1}. ${esc(x.t)}`,`${x.rn} ${x.rn==1?"דירוג":"דירוגים"} · ${x.who} ${x.who==1?"חבר":"חברים"}`,`${I("star","f")} ${x.avg.toFixed(1)}`)).join("")||'<p class="mute">עוד אף אחד לא דירג.</p>')}
+ else if(k=="g-week"){const a=inP(all,"week");showDet("השבוע של הקבוצה","כל הבירות של כולם",summ(a)+a.map(x=>row(`${esc(x.name)} · ${esc(x.type)}`,ft(x.t),`${x.ml} מ״ל`,nt(x))).join(""))}
+ else if(k=="g-peak"){const top=gd.slice().sort((a,b)=>sum(b[1])-sum(a[1])).slice(0,5);if(!top.length)return;showDet("ערבי השיא","5 הימים הכי חזקים של הקבוצה",top.map(([d,v])=>row(fd(d),`${v.length} בירות · ${[...new Set(v.map(x=>x.name))].map(esc).join(", ")}`,`${L(sum(v))} ל׳`)).join(""))}}
+$("gtiles").onclick=e=>{const b=e.target.closest("button[data-k]");if(b)gDet(b.dataset.k)};
+$("v-group").addEventListener("click",e=>{const b=e.target.closest("button.gl");if(!b)return;b.dataset.g=="type"?typeDet(b.dataset.v):personDet(b.dataset.v)});
 function events(){const tot={},out=[];
  for(const x of all.filter(x=>x.t>=start("day")).slice().reverse()){const n=x.name,b=tot[n]||0,a=b+x.ml;
   for(const o in tot)if(o!=n&&tot[o]>=b&&tot[o]<a)out.push({t:x.t,k:"o"+x.id+o,type:"o",a:n,b:o});
@@ -301,11 +380,11 @@ function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)re
  let f=0;(function d(){x.clearRect(0,0,W,H);for(const p of ps){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}if(++f<200)requestAnimationFrame(d);else x.clearRect(0,0,W,H)})()}
 function announce(){const ev=events();if(seen){for(const e of ev)if(!seen.has(e.k)&&Date.now()-e.t<120000){toast({m:evText(e),i:e.type=="o"?"up":"trophy"});if(e.type=="l")confetti()}}seen=new Set(ev.map(e=>e.k))}
 const getMl=()=>{if(size!="c")return+size;const v=Math.round(+$("cml").value);if(!(v>0&&v<=5000)){$("st").textContent="כתוב כמות בין 1 ל-5000 מ״ל";$("cml").focus();return 0}return v};
-async function add(type,ml){type=type.trim();if(!type||!me||!ml)return;$("st").textContent="שומר...";const d={name:me,type,ml:+ml,t:Date.now()};if(rate)d.s=rate;const nn=$("note").value.trim().slice(0,200);if(nn)d.n=nn;$("note").value="";clearRate();
- try{await addDoc(col,d);$("st").innerHTML=I("check")+" נשמר, לחיים!"}catch(e){$("st").textContent="השמירה נכשלה: "+e.message}}
+async function add(type,ml){type=type.trim();if(!type||!me||!ml)return;$("st").textContent="שומר...";const d={name:me,type,ml:+ml,t:Date.now()};if(rate)d.s=rate;const nn=$("note").value.trim().slice(0,200);if(nn)d.n=nn;$("note").value="";clearRate();const ph=photo;photo="";showPrev($("phpv"),"");if(ph)d.p=1;
+ try{const ref=doc(col);if(ph){phCache[ref.id]=Promise.resolve(ph);try{await setDoc(doc(fs,"photos",ref.id),{d:ph})}catch(e){delete d.p;$("st").textContent="התמונה לא נשמרה, שומר בלי תמונה..."}}await setDoc(ref,d);$("st").innerHTML=I("check")+" נשמר, לחיים!"}catch(e){$("st").textContent="השמירה נכשלה: "+e.message}}
 $("f").onsubmit=e=>{e.preventDefault();const m=getMl();if(!m)return;add($("type").value,m);$("type").value=""};
 $("recent").onclick=e=>{const b=e.target.closest("button");if(b){const m=getMl();if(m)add(b.dataset.t,m)}};
-$("hist").onclick=e=>{const b=e.target.closest("button[data-d]");if(b)return deleteDoc(doc(fs,"drinks",b.dataset.d));
+$("hist").onclick=e=>{const b=e.target.closest("button[data-d]");if(b){const id=b.dataset.d;deleteDoc(doc(fs,"photos",id)).catch(()=>{});return deleteDoc(doc(fs,"drinks",id))}
  const c=e.target.closest("button.sc");if(!c)return;const x=all.find(y=>y.id==c.dataset.id);if(x)openSheet(x)};
 render();
 onSnapshot(col,s=>{all=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name&&x.ml&&x.t).sort((a,b)=>b.t-a.t);if(!/נשמר|שומר/.test($("st").textContent))$("st").innerHTML=I("check")+" מחובר";announce();render()},e=>$("st").textContent="שגיאה: "+e.message);
