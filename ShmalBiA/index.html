@@ -85,6 +85,13 @@ textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .ef{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0 12px}
 .ef label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.ef .full{grid-column:1/-1}
 .ck{display:flex!important;grid-template-columns:none!important;align-items:center;gap:10px;font-size:14px!important;color:var(--ink)!important}
+.ck[hidden]{display:none!important}
+.lcx{background:var(--soft);border-radius:16px;padding:12px;display:grid;gap:10px}
+.lch{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ink);font-size:15px}
+.lcb .phbtn{min-height:44px;border-radius:12px;background:var(--card)}
+.lcs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.lcs input{min-height:44px;background:var(--card)}.lcs .phbtn{min-height:44px;border-radius:12px;background:var(--card)}
+#shRes button{display:block;width:100%;text-align:start;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;padding:8px 4px;font-size:14px;line-height:1.3}
+#shRes button small{display:block;color:var(--mute);font-size:12px}
 .ck input{width:22px;min-height:22px;height:22px;accent-color:var(--amber)}
 .phb{display:flex;gap:10px;align-items:center}
 .phbtn{width:auto;flex:none;display:inline-flex;gap:8px;align-items:center;background:var(--soft);border:0;font-weight:500;padding:0 16px}
@@ -267,7 +274,11 @@ body.gv header{display:none}body.gv main{margin-top:0}
 <div class="ef"><label class="full">סוג בירה<input id="shTy" maxlength="40" list="types"></label>
 <label class="ck full" id="shAllL" hidden><input type="checkbox" id="shAll"> <span id="shAllT"></span></label>
 <label>כמות (מ״ל)<input id="shMl" type="number" inputmode="numeric" min="1" max="5000"></label>
-<label>מתי<input id="shWh" type="datetime-local"></label></div><div class="rate"><div class="rh"><span class="mute">גרור את העיגול · לא חובה</span><span class="score" id="sv2">7.0</span></div>
+<label>מתי<input id="shWh" type="datetime-local"></label>
+<div class="full lcx"><div class="lch"><span><svg class="ic"><use href="#i-pin"/></svg> <b id="shLoc">אין מיקום</b></span><button type="button" class="clr" id="shLocX" hidden>הסר</button></div>
+<div class="lcb"><button type="button" class="phbtn" id="shLocMe"><svg class="ic"><use href="#i-pin"/></svg> איפה שאני עכשיו</button></div>
+<div class="lcs"><input id="shQ" placeholder="או חפש מקום: עיר, בר, כתובת" enterkeyhint="search"><button type="button" class="phbtn" id="shQb">חפש</button></div>
+<div id="shRes"></div></div></div><div class="rate"><div class="rh"><span class="mute">גרור את העיגול · לא חובה</span><span class="score" id="sv2">7.0</span></div>
 <input type="range" class="rng" id="rg2" min="1" max="10" step="0.1" value="7" aria-label="ציון 1 עד 10"><div class="ends"><span>1 · גרוע</span><span>10 · מושלם</span></div></div>
 <div class="phb" style="margin-top:12px"><label class="phbtn" style="min-height:44px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-cam"/></svg> צלם<input type="file" accept="image/*" capture="environment" id="phcam2" hidden></label><label class="phbtn" style="min-height:44px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-plus"/></svg> <span id="ph2l">מהגלריה</span><input type="file" accept="image/*" id="phin2" hidden></label><div class="phprev" id="phpv2" hidden><img alt=""><button type="button" aria-label="הסר תמונה"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 <textarea id="shN" maxlength="200" rows="3" placeholder="הערה (לא חובה)" style="margin-top:12px"></textarea>
@@ -316,13 +327,14 @@ const clearRate=()=>{rate=0;rg.value=7;rg.classList.add("off");$("sv").classList
 $("rclr").onclick=clearRate;
 let shX=null,shT=false;const rg2=$("rg2");rg2.oninput=()=>{shT=true;rg2.classList.remove("off");$("sv2").classList.remove("off");paintR(rg2,$("sv2"),rg2.value)};
 rg2.onpointerdown=()=>{if(!shT)rg2.oninput()};
-const openSheet=x=>{shX=x;$("shTy").value=x.type;$("shMl").value=x.ml;{const d=new Date(x.t),z=n=>String(n).padStart(2,"0");$("shWh").value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`}$("shAll").checked=false;shTyInput();shT=!!sc(x);rg2.classList.toggle("off",!shT);$("shN").value=x.n||"";$("shT").textContent="עריכת בירה";$("shS").textContent=x.ml+" מ״ל · "+new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});rg2.value=sc(x)||7;paintR(rg2,$("sv2"),rg2.value);$("sv2").classList.toggle("off",!shT);if(!shT)$("sv2").textContent="—";$("shClr").hidden=!sc(x);$("sheet").hidden=false;sheetPhoto(x)};
+const openSheet=x=>{shX=x;shG=x.g?{g:x.g,pl:x.pl||"",cc:x.cc||""}:null;shLocShow();$("shRes").innerHTML="";$("shQ").value="";$("shTy").value=x.type;$("shMl").value=x.ml;{const d=new Date(x.t),z=n=>String(n).padStart(2,"0");$("shWh").value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`}$("shAll").checked=false;shTyInput();shT=!!sc(x);rg2.classList.toggle("off",!shT);$("shN").value=x.n||"";$("shT").textContent="עריכת בירה";$("shS").textContent=x.ml+" מ״ל · "+new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"});rg2.value=sc(x)||7;paintR(rg2,$("sv2"),rg2.value);$("sv2").classList.toggle("off",!shT);if(!shT)$("sv2").textContent="—";$("shClr").hidden=!sc(x);$("sheet").hidden=false;sheetPhoto(x)};
 $("sheet").onclick=e=>{if(e.target.id=="sheet")$("sheet").hidden=true};
 function shTyInput(){const x=shX;if(!x)return;const nv=$("shTy").value.trim(),n=all.filter(y=>y.name==me&&y.type==x.type).length;$("shAllL").hidden=!(nv&&nv!=x.type&&n>1);$("shAllT").textContent=`לשנות לכל ה-${n} בירות שלי בשם "${x.type}"`}
 $("shTy").oninput=shTyInput;
 $("shOk").onclick=()=>{const x=shX;if(x){const ty=$("shTy").value.trim().slice(0,40),ml=Math.round(+$("shMl").value),wh=new Date($("shWh").value).getTime();
  if(!ty){$("shTy").focus();return}if(!(ml>0&&ml<=5000)){$("shMl").focus();return}
  const up={type:ty,ml,s:shT?+(+rg2.value).toFixed(1):0,r:0,n:$("shN").value.trim().slice(0,200)};if(wh>0&&wh<=Date.now()+6e4)up.t=wh;
+ if(shG){up.g=shG.g;up.pl=shG.pl||"";up.cc=shG.cc||""}else if(x.g){up.g=null;up.pl="";up.cc=""}
  updateDoc(doc(fs,"drinks",x.id),up);
  if(ty!=x.type&&$("shAll").checked&&!$("shAllL").hidden)for(const y of all)if(y.name==me&&y.type==x.type&&y.id!=x.id)updateDoc(doc(fs,"drinks",y.id),{type:ty});savePhoto2(x).catch(e=>toast({m:"התמונה לא נשמרה: "+e.message,i:"x"}))}$("sheet").hidden=true};
 $("shClr").onclick=()=>{shT=false;rg2.value=7;rg2.classList.add("off");paintR(rg2,$("sv2"),7);$("sv2").classList.add("off");$("sv2").textContent="—";$("shClr").hidden=true};
@@ -503,6 +515,21 @@ async function drawGlobe(refit){
   el.addEventListener("click",e=>{e.stopPropagation();openSpot(i);$("gcards").children[i]?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})});
   G.mk.push(new ml.Marker({element:el,anchor:"bottom"}).setLngLat([s.lng,s.lat]).addTo(G.map))});
  if(refit&&sp.length){if(sp.length==1)G.map.flyTo({center:[sp[0].lng,sp[0].lat],zoom:4,duration:2500});else{const b=new ml.LngLatBounds();sp.forEach(s=>b.extend([s.lng,s.lat]));G.map.fitBounds(b,{padding:{top:90,bottom:150,left:50,right:50},maxZoom:6,duration:2500})}}}
+
+let shG;
+const shLocShow=()=>{const g=shG;$("shLoc").textContent=g?(g.pl||`${g.g.a}, ${g.g.o}`):"אין מיקום";$("shLocX").hidden=!g};
+async function revGeo(a,o){try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=he&lat=${a}&lon=${o}`)).json(),ad=j.address||{};const city=ad.city||ad.town||ad.village||ad.municipality||ad.county||ad.state||"";return{pl:[city,ad.country].filter(Boolean).join(", ").slice(0,80),cc:(ad.country_code||"").slice(0,2)}}catch{return{pl:"",cc:""}}}
+$("shLocMe").onclick=async()=>{$("shLoc").textContent="מאתר...";const c=await getLoc();if(!c){$("shLoc").textContent="לא הצלחתי לקבל מיקום. בדוק הרשאות מיקום";return}
+ const g={a:+c.latitude.toFixed(4),o:+c.longitude.toFixed(4)};shG={g,pl:"",cc:""};shLocShow();Object.assign(shG,await revGeo(g.a,g.o));shLocShow()};
+$("shLocX").onclick=()=>{shG=null;shLocShow()};
+async function shSearch(){const q=$("shQ").value.trim();if(!q)return;$("shRes").innerHTML='<p class="mute">מחפש...</p>';
+ try{const j=await(await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&accept-language=he&q=${encodeURIComponent(q)}`)).json();
+  if(!j.length){$("shRes").innerHTML='<p class="mute">לא נמצא. נסה שם אחר.</p>';return}
+  $("shRes").innerHTML="";for(const it of j){const ad=it.address||{},city=ad.city||ad.town||ad.village||ad.municipality||ad.county||ad.state||"",b=document.createElement("button");b.type="button";
+   const nm=document.createElement("span");nm.textContent=it.name||city||it.display_name.split(",")[0];const sm=document.createElement("small");sm.textContent=it.display_name;b.append(nm,sm);
+   b.onclick=()=>{shG={g:{a:+(+it.lat).toFixed(4),o:+(+it.lon).toFixed(4)},pl:[city||it.name,ad.country].filter(Boolean).join(", ").slice(0,80),cc:(ad.country_code||"").slice(0,2)};shLocShow();$("shRes").innerHTML="";$("shQ").value=""};$("shRes").append(b)}}
+ catch{$("shRes").innerHTML='<p class="mute">החיפוש נכשל. בדוק חיבור.</p>'}}
+$("shQb").onclick=shSearch;$("shQ").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();shSearch()}};
 function events(){const tot={},out=[];
  for(const x of all.filter(x=>x.t>=start("day")).slice().reverse()){const n=x.name,b=tot[n]||0,a=b+x.ml;
   for(const o in tot)if(o!=n&&tot[o]>=b&&tot[o]<a)out.push({t:x.t,k:"o"+x.id+o,type:"o",a:n,b:o});
