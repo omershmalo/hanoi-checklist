@@ -12,7 +12,7 @@ h1,h2,.num{font-family:"Secular One",Rubik,sans-serif;font-weight:400}
 .w{max-width:720px;margin:auto;padding:0 16px}
 header{background:linear-gradient(180deg,var(--gold),var(--amber));color:var(--brown);padding:18px 0 54px;position:relative;overflow:hidden}
 header:after{content:"";position:absolute;inset:auto 0 -1px 0;height:34px;background:radial-gradient(circle at 18px 0,var(--bg) 17px,transparent 18px) 0 0/36px 34px repeat-x}
-.bub{position:absolute;border-radius:50%;background:#fff6;animation:up 7s linear infinite;bottom:-20px}
+.bub{position:absolute;border-radius:50%;background:#fff6;bottom:-20px;opacity:.7}
 @keyframes up{to{transform:translateY(-260px);opacity:0}}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:"Secular One";font-size:26px;letter-spacing:.5px}
@@ -74,6 +74,8 @@ nav button span{display:block;font-size:22px;line-height:1}
 #login form{background:var(--card);color:var(--ink);padding:28px 22px;border-radius:26px;width:min(380px,100%);display:grid;gap:12px;text-align:center;box-shadow:0 20px 50px #5a32004d}
 #login h1{margin:0;font-size:34px}
 [hidden]{display:none!important}
+.card{content-visibility:auto;contain-intrinsic-size:auto 400px}
+.phb{flex-wrap:wrap}
 .nt{display:block;margin-top:4px;font-size:14px;color:var(--ink);background:var(--soft);border-radius:10px;padding:6px 10px;font-style:italic;overflow-wrap:anywhere;white-space:pre-wrap}
 .nt .ic{width:14px;height:14px;margin-inline-end:4px;opacity:.6}
 textarea{font:inherit;font-size:16px;width:100%;min-height:76px;border-radius:14px;border:1.5px solid var(--line);padding:10px 14px;background:var(--bg);color:var(--ink);resize:vertical}
@@ -90,7 +92,7 @@ textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .phprev img{width:100%;height:100%;object-fit:cover;display:block}
 .phprev button{position:absolute;top:2px;left:2px;width:24px;min-height:24px;height:24px;border-radius:50%;padding:0;border:0;background:#000a;color:#fff;display:grid;place-items:center}
 .phprev button .ic{width:14px;height:14px}
-img.ph{width:100%;max-width:260px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;margin-top:6px;background:var(--soft);cursor:zoom-in}
+img.ph{width:88px;height:88px;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-top:6px;background:var(--soft);cursor:zoom-in}
 .dl img.ph{grid-column:1/-1}
 #pv{position:fixed;inset:0;background:#000e;z-index:50;display:grid;place-items:center;padding:16px}
 #pv img{max-width:100%;max-height:100%;border-radius:12px}
@@ -159,27 +161,36 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 .plc{margin-top:12px}
 #v-globe{margin:0 -16px}
 body.gv header{display:none}body.gv main{margin-top:0}
-.gwrap{position:relative;height:calc(100dvh - 120px);min-height:420px;background:#02060f;overflow:hidden;border-radius:22px;margin:14px 16px 0}
+.gwrap{position:relative;height:calc(100dvh - 72px - env(safe-area-inset-bottom));min-height:460px;background:#e9eef3;overflow:hidden}
+@media(prefers-color-scheme:dark){.gwrap{background:#0e141b}}
 #globe{position:absolute;inset:0}
-.gbar{position:absolute;top:12px;inset-inline:12px;display:flex;justify-content:space-between;gap:8px;z-index:2;pointer-events:none}
-.seg{display:flex;background:#0b1220cc;border-radius:99px;padding:4px;pointer-events:auto;backdrop-filter:blur(6px)}
-.seg button{width:auto;min-height:38px;border:0;border-radius:99px;background:none;color:#cbd5e1;padding:0 14px;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--amber);color:var(--brown);font-weight:700}
-.gstat{pointer-events:auto;background:#0b1220cc;color:#fff;border-radius:16px;padding:6px 12px;font-size:13px;backdrop-filter:blur(6px);text-align:center;line-height:1.2}.gstat b{display:block;font-family:"Secular One";font-size:18px;color:var(--gold)}
-.gmk{display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.gmk .ph{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px #0008;background:var(--amber) center/cover;display:grid;place-items:center;color:var(--brown);position:relative;transition:transform .2s}
-.gmk .ph svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
-.gmk .ph em{position:absolute;top:-6px;left:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--brown);color:var(--gold);font:700 12px/22px Rubik;font-style:normal;text-align:center;padding:0 5px;border:2px solid #fff}
-.gmk .lb{margin-top:4px;background:#0b1220d9;color:#fff;font:500 12px Rubik,sans-serif;padding:2px 8px;border-radius:8px;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
-.gmk:after{content:"";width:2px;height:8px;background:#fff;order:-0}
-.zo .gmk .ph{width:30px;height:30px;border-width:2px}.zo .gmk .ph em{display:none}.zo .gmk .lb{display:none}
-.gmk:hover .ph{transform:scale(1.08)}
-.maplibregl-popup-content{font:14px/1.45 Rubik,sans-serif;direction:rtl;text-align:right;border-radius:16px;padding:12px 14px;max-width:280px;color:#2b1a0a}
-.gp h3{margin:0 0 6px;font:400 18px "Secular One"}
-.gp .it{display:grid;grid-template-columns:minmax(0,1fr);padding:6px 0;border-top:1px solid #f0e2c2}
-.gp img{width:100%;border-radius:10px;margin-top:4px;aspect-ratio:4/3;object-fit:cover}
-.gp small{color:#86704f}
-.gempty{position:absolute;inset:auto 16px 16px;z-index:2;background:#0b1220d9;color:#fff;border-radius:14px;padding:12px;text-align:center;font-size:14px}
+.gbar{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;pointer-events:none}
+.seg{display:flex;background:#fff;border-radius:99px;padding:3px;pointer-events:auto;box-shadow:0 4px 16px #0002}
+.seg button{width:auto;min-height:36px;border:0;border-radius:99px;background:none;color:#5b6570;padding:0 14px;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:#1f2a33;color:#fff}
+.gstat{pointer-events:auto;background:#fff;color:#1f2a33;border-radius:99px;padding:8px 14px;font-size:13px;box-shadow:0 4px 16px #0002;font-weight:500}.gstat b{font-weight:700}
+.gmk{cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.gmk .pc{width:54px;height:54px;border-radius:14px;border:3px solid #fff;box-shadow:0 6px 18px #0004;background:#f5a524 center/cover;display:grid;place-items:center;color:#2b1a0a;position:relative;transition:transform .2s}
+.gmk .pc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+.gmk .pc em{position:absolute;top:-8px;left:-8px;min-width:22px;height:22px;border-radius:11px;background:#1f2a33;color:#fff;font:700 12px/18px Rubik;font-style:normal;text-align:center;padding:0 5px;border:2px solid #fff}
+.gmk:after{content:"";width:0;height:0;border:7px solid transparent;border-top-color:#fff;margin-top:-1px}
+.gmk.dot .pc{width:18px;height:18px;border-radius:50%;border-width:3px}.gmk.dot .pc svg,.gmk.dot .pc em{display:none}.gmk.dot:after{display:none}
+.gmk.on .pc{transform:scale(1.25);border-color:#f5a524}
+.zo .gmk:not(.dot) .pc{width:34px;height:34px;border-radius:10px;border-width:2px}.zo .gmk .pc em{display:none}
+.cards{position:absolute;inset-inline:0;bottom:12px;z-index:2;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.cd{flex:none;width:min(78vw,300px);scroll-snap-align:center;background:#fff;color:#1f2a33;border-radius:18px;box-shadow:0 8px 24px #0003;display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 12px;padding:8px;border:2px solid transparent;text-align:start;min-height:0;font:inherit;cursor:pointer}
+.cd.on{border-color:#f5a524}
+.cd .im{grid-row:1/4;width:84px;height:84px;border-radius:12px;background:#f5a524 center/cover;display:grid;place-items:center;color:#2b1a0a}
+.cd .im svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2}
+.cd b{font-size:16px;align-self:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cd span{font-size:13px;color:#5b6570}.cd i{font-style:normal;font-size:13px;font-weight:700;color:#c97a00}
+.gempty{position:absolute;inset:auto 16px 16px;z-index:2;background:#fff;color:#1f2a33;border-radius:16px;padding:14px;text-align:center;font-size:14px;box-shadow:0 8px 24px #0003}
+.maplibregl-popup-content{font:14px/1.45 Rubik,sans-serif;direction:rtl;text-align:right;border-radius:16px;padding:0;overflow:hidden;max-width:280px;color:#1f2a33;box-shadow:0 10px 30px #0004}
+.maplibregl-popup-close-button{font-size:22px;width:32px;height:32px;color:#fff;text-shadow:0 1px 4px #000;z-index:2}
+.gp .hd{padding:12px 14px 4px}.gp h3{margin:0;font:700 17px Rubik}.gp .hd small{color:#5b6570}
+.gp .it{padding:8px 14px;border-top:1px solid #eef1f4}.gp .it small{display:block;color:#5b6570}
+.gp .cover{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.gp .bd{max-height:150px;overflow-y:auto}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
 </head><body>
@@ -219,7 +230,7 @@ body.gv header{display:none}body.gv main{margin-top:0}
 <input id="cml" class="full" type="number" inputmode="numeric" min="1" max="5000" placeholder="כמה מ״ל? למשל 700" hidden>
 <div class="rate full"><div class="rh"><span><b>איך היא?</b> <span class="mute">גרור את העיגול · לא חובה</span></span><span class="score off" id="sv">—</span></div>
 <input type="range" class="rng off" id="rg" min="1" max="10" step="0.1" value="7" aria-label="ציון 1 עד 10"><div class="ends"><span>1 · גרוע</span><button type="button" class="clr" id="rclr" hidden>בלי ציון</button><span>10 · מושלם</span></div></div>
-<div class="phb full"><label class="phbtn" style="min-height:50px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-cam"/></svg> צלם / הוסף תמונה<input type="file" accept="image/*" id="phin" hidden></label><div class="phprev" id="phpv" hidden><img alt=""><button type="button" aria-label="הסר תמונה"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
+<div class="phb full"><label class="phbtn" style="min-height:50px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-cam"/></svg> צלם<input type="file" accept="image/*" capture="environment" id="phcam" hidden></label><label class="phbtn" style="min-height:50px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-plus"/></svg> מהגלריה<input type="file" accept="image/*" id="phin" hidden></label><div class="phprev" id="phpv" hidden><img alt=""><button type="button" aria-label="הסר תמונה"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 <label class="ck full" style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" id="geo" style="width:22px;min-height:22px;height:22px;accent-color:var(--amber)"> <svg class="ic"><use href="#i-pin"/></svg> שמור איפה אני שותה (בשביל המפה)</label>
 <textarea id="note" class="full" maxlength="200" rows="2" placeholder="הערה על הבירה (לא חובה), למשל: מרירה, טובה מהחבית"></textarea>
 <button class="go full"><svg class="ic"><use href="#i-plus"/></svg> הוסף לחשבון</button></form><p class="st" id="st">מתחבר...</p></section>
@@ -237,9 +248,9 @@ body.gv header{display:none}body.gv main{margin-top:0}
 </div>
 <div id="v-globe" hidden>
 <div class="gwrap"><div id="globe"></div>
-<div class="gbar"><div class="seg" id="gseg"><button data-w="me" aria-pressed="true">אני</button><button data-w="all">כל החבר׳ה</button></div><div class="gstat" id="gstat"></div></div>
+<div class="gbar"><div class="gstat" id="gstat"></div><div class="seg" id="gseg"><button data-w="me" aria-pressed="true">אני</button><button data-w="all">כל החבר׳ה</button></div></div>
+<div class="cards" id="gcards"></div>
 <div class="gempty" id="gempty" hidden>עוד אין בירות עם מיקום. סמן "שמור איפה אני שותה" כשאתה מוסיף בירה.</div></div>
-<div class="w"><section class="card"><h2>המקומות</h2><div id="glist"></div></section></div>
 </div>
 <div id="v-me" hidden>
 <section class="card"><h2 id="meTitle">הנתונים שלי</h2><div class="tiles" id="tiles"></div></section>
@@ -258,7 +269,7 @@ body.gv header{display:none}body.gv main{margin-top:0}
 <label>כמות (מ״ל)<input id="shMl" type="number" inputmode="numeric" min="1" max="5000"></label>
 <label>מתי<input id="shWh" type="datetime-local"></label></div><div class="rate"><div class="rh"><span class="mute">גרור את העיגול · לא חובה</span><span class="score" id="sv2">7.0</span></div>
 <input type="range" class="rng" id="rg2" min="1" max="10" step="0.1" value="7" aria-label="ציון 1 עד 10"><div class="ends"><span>1 · גרוע</span><span>10 · מושלם</span></div></div>
-<div class="phb" style="margin-top:12px"><label class="phbtn" style="min-height:44px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-cam"/></svg> <span id="ph2l">הוסף תמונה</span><input type="file" accept="image/*" id="phin2" hidden></label><div class="phprev" id="phpv2" hidden><img alt=""><button type="button" aria-label="הסר תמונה"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
+<div class="phb" style="margin-top:12px"><label class="phbtn" style="min-height:44px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-cam"/></svg> צלם<input type="file" accept="image/*" capture="environment" id="phcam2" hidden></label><label class="phbtn" style="min-height:44px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-plus"/></svg> <span id="ph2l">מהגלריה</span><input type="file" accept="image/*" id="phin2" hidden></label><div class="phprev" id="phpv2" hidden><img alt=""><button type="button" aria-label="הסר תמונה"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 <textarea id="shN" maxlength="200" rows="3" placeholder="הערה (לא חובה)" style="margin-top:12px"></textarea>
 <div class="g" style="margin-top:14px"><button type="button" id="shClr">מחק ציון</button><button type="button" class="go" id="shOk">שמור</button></div></div></div>
 <nav><button data-v="home" aria-current="true"><span><svg class="ic"><use href="#i-beer"/></svg></span>הבר</button><button data-v="group"><span><svg class="ic"><use href="#i-users"/></svg></span>הקבוצה</button><button data-v="globe"><span><svg class="ic"><use href="#i-globe"/></svg></span>גלובוס</button><button data-v="me"><span><svg class="ic"><use href="#i-chart"/></svg></span>אני</button></nav>
@@ -317,7 +328,8 @@ $("shOk").onclick=()=>{const x=shX;if(x){const ty=$("shTy").value.trim().slice(0
 $("shClr").onclick=()=>{shT=false;rg2.value=7;rg2.classList.add("off");paintR(rg2,$("sv2"),7);$("sv2").classList.add("off");$("sv2").textContent="—";$("shClr").hidden=true};
 const nt=x=>x.n?`<span class="nt">${I("note")}${esc(x.n)}</span>`:"";
 const st=x=>sc(x)?` · ${I("star","f")} ${sc(x).toFixed(1)}`:"";
-function render(){
+let rq=0;function render(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render0()})}
+function render0(){
  const mine=all.filter(x=>x.name==me),sk=streaks(mine),today=sum(inP(mine,"day"));
  $("hero").innerHTML=`${L(today)}<small>ליטר היום · ${L(sum(inP(mine,"week")))} השבוע</small>`;
  $("fill").style.height=Math.min(today%1000/10||(today?100:0),100)+"%";
@@ -392,11 +404,11 @@ $("pv").onclick=()=>$("pv").hidden=true;
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.72,d=c.toDataURL("image/jpeg",q);while(d.length>500000&&q>.3){q-=.12;d=c.toDataURL("image/jpeg",q)}ok(d)};im.onerror=()=>no(new Error("לא הצלחתי לקרוא את התמונה"));im.src=u})}
 let photo="",photo2=null;
 const showPrev=(box,d)=>{box.hidden=!d;if(d)box.querySelector("img").src=d};
-$("phin").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("st").textContent="מכין תמונה...";try{photo=await shrink(f);showPrev($("phpv"),photo);$("st").textContent="התמונה מוכנה, תוסיף את הבירה"}catch(er){$("st").textContent=er.message}};
+$("phin").onchange=$("phcam").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("st").textContent="מכין תמונה...";try{photo=await shrink(f);showPrev($("phpv"),photo);$("st").textContent="התמונה מוכנה, תוסיף את הבירה"}catch(er){$("st").textContent=er.message}};
 $("phpv").querySelector("button").onclick=()=>{photo="";showPrev($("phpv"),"")};
-$("phin2").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{photo2=await shrink(f);showPrev($("phpv2"),photo2);$("ph2l").textContent="החלף תמונה"}catch{}};
-$("phpv2").querySelector("button").onclick=()=>{photo2="";showPrev($("phpv2"),"");$("ph2l").textContent="הוסף תמונה"};
-async function sheetPhoto(x){photo2=null;showPrev($("phpv2"),"");$("ph2l").textContent=x.p?"החלף תמונה":"הוסף תמונה";if(x.p){if(!(x.id in phCache))phCache[x.id]=getDoc(doc(fs,"photos",x.id)).then(d=>d.exists()?d.data().d:"").catch(()=>"");const u=await phCache[x.id];if(shX==x&&u)showPrev($("phpv2"),u)}}
+$("phin2").onchange=$("phcam2").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{photo2=await shrink(f);showPrev($("phpv2"),photo2);$("ph2l").textContent="החלף מהגלריה"}catch{}};
+$("phpv2").querySelector("button").onclick=()=>{photo2="";showPrev($("phpv2"),"");$("ph2l").textContent="מהגלריה"};
+async function sheetPhoto(x){photo2=null;showPrev($("phpv2"),"");$("ph2l").textContent=x.p?"החלף מהגלריה":"מהגלריה";if(x.p){if(!(x.id in phCache))phCache[x.id]=getDoc(doc(fs,"photos",x.id)).then(d=>d.exists()?d.data().d:"").catch(()=>"");const u=await phCache[x.id];if(shX==x&&u)showPrev($("phpv2"),u)}}
 async function savePhoto2(x){if(photo2===null)return;if(photo2){await setDoc(doc(fs,"photos",x.id),{d:photo2});phCache[x.id]=Promise.resolve(photo2);await updateDoc(doc(fs,"drinks",x.id),{p:1})}else{await deleteDoc(doc(fs,"photos",x.id)).catch(()=>{});delete phCache[x.id];await updateDoc(doc(fs,"drinks",x.id),{p:0})}}
 function showDet(T,S,B){$("dT").textContent=T;$("dS").textContent=S;$("dB").innerHTML=B;$("dB").scrollTop=0;$("det").hidden=false;loadPhotos()}
 const gl=(k,v,nm,v2,sm,w)=>`<button type="button" class="gl" data-g="${k}" data-v="${esc(v)}"><span class="nm">${nm}</span><span class="v">${v2}</span>${sm?`<small>${sm}</small>`:""}${w!=null?`<div class="bar"><i style="width:${w}%"></i></div>`:""}</button>`;
@@ -446,36 +458,51 @@ function renderMaps(){
  if(view=="me"){const mine=all.filter(x=>x.name==me);$("mplc").innerHTML=placeRows(mine,false)||'<p class="mute">עוד אין מקומות. סמן "שמור איפה אני שותה" כשאתה מוסיף בירה.</p>'}
  if(view=="group")$("gplc").innerHTML=placeRows(all,true)||'<p class="mute">עוד אין מקומות.</p>';
  if(view=="globe")drawGlobe()}
-let ML=null,G=null,gWho="me",gKey="";
+let ML=null,G=null,gWho="me",gKey="",gSp=[];
 function loadML(){return ML??=new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js";e.onload=ok;e.onerror=()=>{ML=null;no()};document.head.append(e)})}
 $("gseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;gWho=b.dataset.w;for(const x of $("gseg").children)x.setAttribute("aria-pressed",x==b);gKey="";drawGlobe(true)};
 function spots(list){const g={};for(const x of list){if(!x.g||!isFinite(x.g.a)||!isFinite(x.g.o))continue;const k=x.pl||(x.g.a.toFixed(2)+","+x.g.o.toFixed(2));(g[k]??=[]).push(x)}
- return Object.entries(g).map(([k,a])=>{a.sort((p,q)=>q.t-p.t);return{k,a,lat:a.reduce((s,x)=>s+x.g.a,0)/a.length,lng:a.reduce((s,x)=>s+x.g.o,0)/a.length,city:(a[0].pl||"").split(",")[0]||"מקום",ph:a.find(x=>x.p)}})}
+ return Object.entries(g).map(([k,a])=>{a.sort((p,q)=>q.t-p.t);return{k,a,lat:a.reduce((s,x)=>s+x.g.a,0)/a.length,lng:a.reduce((s,x)=>s+x.g.o,0)/a.length,city:(a[0].pl||"").split(",")[0]||"מקום",first:Math.min(...a.map(x=>x.t)),ph:a.find(x=>x.p)}}).sort((p,q)=>p.first-q.first)}
+const phSrc=id=>{if(!(id in phCache))phCache[id]=getDoc(doc(fs,"photos",id)).then(d=>d.exists()?d.data().d:"").catch(()=>"");return phCache[id].then(u=>typeof u=="string"&&u.startsWith("data:image/")?u:"")};
+function focusSpot(i,fly){const s=gSp[i];if(!s||!G)return;
+ G.mk.forEach((m,j)=>m.getElement().classList.toggle("on",j==i));for(const [j,c] of [...$("gcards").children].entries())c.classList.toggle("on",j==i);
+ if(fly)G.map.flyTo({center:[s.lng,s.lat],zoom:Math.max(G.map.getZoom(),5),offset:[0,140],duration:1800,essential:true})}
+function openSpot(i){const s=gSp[i];if(!s)return;focusSpot(i,true);
+ const ml=window.maplibregl,el=document.createElement("div");el.className="gp";
+ el.innerHTML=`<img class="cover" alt="" hidden><div class="hd"><h3></h3><small>${s.a.length} ${s.a.length==1?"בירה":"בירות"} · ${L(sum(s.a))} ל׳ · ${fd(s.first)}</small></div><div class="bd">${s.a.map(x=>`<div class="it"><b>${esc(x.type)}</b><small>${gWho=="all"?esc(x.name)+" · ":""}${x.ml} מ״ל${sc(x)?" · ציון "+sc(x).toFixed(1):""} · ${fd(x.t)}</small>${x.n?`<small><i>${esc(x.n)}</i></small>`:""}</div>`).join("")}</div>`;
+ el.querySelector("h3").textContent=s.k;
+ if(s.ph)phSrc(s.ph.id).then(u=>{if(u){const im=el.querySelector(".cover");im.src=u;im.hidden=false}});
+ G.pop?.remove();G.pop=new ml.Popup({anchor:"bottom",offset:[0,-64],maxWidth:"290px",closeButton:true}).setLngLat([s.lng,s.lat]).setDOMContent(el).addTo(G.map)}
 async function drawGlobe(refit){
- const list=gWho=="me"?all.filter(x=>x.name==me):all,sp=spots(list);
+ const list=gWho=="me"?all.filter(x=>x.name==me):all,sp=spots(list);gSp=sp;
  $("gempty").hidden=!!sp.length;const cs=new Set(list.filter(x=>x.g&&x.cc).map(x=>x.cc));
- $("gstat").innerHTML=`<b>${cs.size}</b>מדינות · ${sp.length} מקומות`;
- $("glist").innerHTML=sp.sort((p,q)=>q.a[0].t-p.a[0].t).map(s=>row(`${I("pin")} ${esc(s.k)}`,`${s.a.length} בירות · לאחרונה ${fd(s.a[0].t)}${gWho=="all"?" · "+[...new Set(s.a.map(x=>x.name))].map(esc).join(", "):""}`,`${L(sum(s.a))} ל׳`)).join("")||'<p class="mute">אין עדיין מקומות.</p>';
+ $("gstat").innerHTML=`<b>${cs.size}</b> מדינות · <b>${sp.length}</b> מקומות`;
  try{await loadML()}catch{$("gempty").hidden=false;$("gempty").textContent="לא הצלחתי לטעון את הגלובוס. בדוק חיבור ונסה שוב.";return}
  const ml=window.maplibregl;
- if(!G){G={map:new ml.Map({container:"globe",attributionControl:{compact:true},center:[35,31.5],zoom:1.3,maxPitch:70,
-  style:{version:8,projection:{type:"globe"},sky:{"atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,5,1,7,0]},
-   sources:{sat:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"},
-    lbl:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19}},
-   layers:[{id:"bg",type:"background",paint:{"background-color":"#02060f"}},{id:"sat",type:"raster",source:"sat"},{id:"lbl",type:"raster",source:"lbl",paint:{"raster-opacity":.9}}]}}),mk:[]};
-  G.map.addControl(new ml.NavigationControl({showCompass:false}),"bottom-left");
-  G.map.on("zoom",()=>$("globe").classList.toggle("zo",G.map.getZoom()<2.2));$("globe").classList.add("zo");
-  G.map.on("load",()=>{G.ready=true;gKey="";drawGlobe(true)})}
- G.map.resize();if(!G.ready)return;
- const key=gWho+JSON.stringify(sp.map(s=>[s.k,s.a.length,s.ph?.id]));if(key==gKey)return;gKey=key;
- G.mk.forEach(m=>m.remove());G.mk=[];
- for(const s of sp){const el=document.createElement("div");el.className="gmk";
-  el.innerHTML=`<div class="ph" data-phb="${s.ph?esc(s.ph.id):""}">${s.ph?"":I("beer")}${s.a.length>1?`<em>${s.a.length}</em>`:""}</div><div class="lb"></div>`;el.querySelector(".lb").textContent=s.city;
-  if(s.ph){const id=s.ph.id;if(!(id in phCache))phCache[id]=getDoc(doc(fs,"photos",id)).then(d=>d.exists()?d.data().d:"").catch(()=>"");phCache[id].then(u=>{if(typeof u=="string"&&u.startsWith("data:image/")){const b=el.querySelector(".ph");b.style.backgroundImage=`url("${u}")`}})}
-  const html=`<div class="gp"><h3></h3>${s.a.slice(0,8).map(x=>`<div class="it"><b>${esc(x.type)}</b><small>${gWho=="all"?esc(x.name)+" · ":""}${x.ml} מ״ל${sc(x)?" · ציון "+sc(x).toFixed(1):""} · ${fd(x.t)}</small>${x.n?`<i>${esc(x.n)}</i>`:""}${phImg(x)}</div>`).join("")}${s.a.length>8?`<small>ועוד ${s.a.length-8}...</small>`:""}</div>`;
-  const pop=new ml.Popup({offset:30,maxWidth:"290px"}).setHTML(html);pop.on("open",()=>{pop.getElement().querySelector("h3").textContent=s.k;loadPhotos()});
-  G.mk.push(new ml.Marker({element:el,anchor:"bottom"}).setLngLat([s.lng,s.lat]).setPopup(pop).addTo(G.map))}
- if(refit&&sp.length){if(sp.length==1)G.map.flyTo({center:[sp[0].lng,sp[0].lat],zoom:4,duration:2500});else{const b=new ml.LngLatBounds();sp.forEach(s=>b.extend([s.lng,s.lat]));G.map.fitBounds(b,{padding:80,maxZoom:6,duration:2500})}}}
+ if(!G){const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+  G={map:new ml.Map({container:"globe",style:"https://tiles.openfreemap.org/styles/"+(dark?"dark":"positron"),center:[35,31.5],zoom:1.4,attributionControl:{compact:true}}),mk:[]};
+  G.map.on("style.load",()=>{try{G.map.setProjection({type:"globe"})}catch{}});
+  G.map.on("zoom",()=>$("globe").classList.toggle("zo",G.map.getZoom()<3));$("globe").classList.add("zo");
+  G.map.on("load",()=>{G.ready=true;gKey="";drawGlobe(true)});
+  $("gcards").addEventListener("click",e=>{const c=e.target.closest(".cd");if(c)openSpot(+c.dataset.i)});
+  let st;$("gcards").addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const w=$("gcards"),mid=w.getBoundingClientRect().left+w.clientWidth/2;let bi=0,bd=1e9;[...w.children].forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;bi=i}});focusSpot(bi,true)},180)})}
+ G.map.resize();
+ const key=gWho+JSON.stringify(sp.map(s=>[s.k,s.a.length,s.ph?.id]));
+ if(key!=gKey||!$("gcards").children.length){
+  $("gcards").innerHTML=sp.slice().map((s,i)=>`<button type="button" class="cd" data-i="${i}"><span class="im" data-cph="${s.ph?esc(s.ph.id):""}">${s.ph?"":I("beer")}</span><b></b><span>${fd(s.first)}${gWho=="all"?" · "+[...new Set(s.a.map(x=>x.name))].length+" חברים":""}</span><i>${s.a.length} ${s.a.length==1?"בירה":"בירות"} · ${L(sum(s.a))} ל׳</i></button>`).join("");
+  [...$("gcards").children].forEach((c,i)=>{c.querySelector("b").textContent=sp[i].k;const id=c.querySelector(".im").dataset.cph;if(id)phSrc(id).then(u=>{if(u)c.querySelector(".im").style.backgroundImage=`url("${u}")`})});
+  $("gcards").scrollLeft=-1e6}
+ if(!G.ready||key==gKey)return;gKey=key;
+ G.mk.forEach(m=>m.remove());G.mk=[];G.pop?.remove();
+ const lid="route";if(G.map.getLayer(lid))G.map.removeLayer(lid);if(G.map.getSource(lid))G.map.removeSource(lid);
+ if(gWho=="me"&&sp.length>1){G.map.addSource(lid,{type:"geojson",data:{type:"Feature",geometry:{type:"LineString",coordinates:sp.map(s=>[s.lng,s.lat])}}});
+  G.map.addLayer({id:lid,type:"line",source:lid,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#f5a524","line-width":3,"line-dasharray":[1.5,1.5]}})}
+ sp.forEach((s,i)=>{const el=document.createElement("div");el.className="gmk"+(s.ph?"":" dot");
+  el.innerHTML=`<div class="pc">${I("beer")}${s.a.length>1?`<em>${s.a.length}</em>`:""}</div>`;
+  if(s.ph)phSrc(s.ph.id).then(u=>{if(u){const c=el.querySelector(".pc");c.style.backgroundImage=`url("${u}")`;c.querySelector("svg")?.remove()}else el.classList.add("dot")});
+  el.addEventListener("click",e=>{e.stopPropagation();openSpot(i);$("gcards").children[i]?.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})});
+  G.mk.push(new ml.Marker({element:el,anchor:"bottom"}).setLngLat([s.lng,s.lat]).addTo(G.map))});
+ if(refit&&sp.length){if(sp.length==1)G.map.flyTo({center:[sp[0].lng,sp[0].lat],zoom:4,duration:2500});else{const b=new ml.LngLatBounds();sp.forEach(s=>b.extend([s.lng,s.lat]));G.map.fitBounds(b,{padding:{top:90,bottom:150,left:50,right:50},maxZoom:6,duration:2500})}}}
 function events(){const tot={},out=[];
  for(const x of all.filter(x=>x.t>=start("day")).slice().reverse()){const n=x.name,b=tot[n]||0,a=b+x.ml;
   for(const o in tot)if(o!=n&&tot[o]>=b&&tot[o]<a)out.push({t:x.t,k:"o"+x.id+o,type:"o",a:n,b:o});
