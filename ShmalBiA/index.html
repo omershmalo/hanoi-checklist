@@ -67,7 +67,7 @@ li button{width:auto;min-height:36px;border:0;background:none;color:var(--mute);
 li.ev{background:var(--soft);border-radius:12px;padding:10px 12px;border:0;margin:4px 0;font-weight:500}
 .mute{color:var(--mute);font-size:14px}
 nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:5}
-nav button{max-width:180px;border:0;background:none;font-weight:500;color:var(--mute);min-height:54px;border-radius:16px;font-size:15px}
+nav button{max-width:150px;padding:0 4px;border:0;background:none;font-weight:500;color:var(--mute);min-height:54px;border-radius:16px;font-size:15px}
 nav button[aria-current=true]{background:var(--soft);color:var(--ink);font-weight:700}
 nav button span{display:block;font-size:22px;line-height:1}
 #login{position:fixed;inset:0;background:linear-gradient(180deg,var(--gold),var(--amber));display:grid;place-items:center;padding:20px;z-index:30;color:var(--brown)}
@@ -157,8 +157,31 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 .mempty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);z-index:500;pointer-events:none}
 .mempty span{background:var(--card);padding:10px 14px;border-radius:12px;box-shadow:0 3px 10px #0002}
 .plc{margin-top:12px}
+#v-globe{margin:0 -16px}
+body.gv header{display:none}body.gv main{margin-top:0}
+.gwrap{position:relative;height:calc(100dvh - 120px);min-height:420px;background:#02060f;overflow:hidden;border-radius:22px;margin:14px 16px 0}
+#globe{position:absolute;inset:0}
+.gbar{position:absolute;top:12px;inset-inline:12px;display:flex;justify-content:space-between;gap:8px;z-index:2;pointer-events:none}
+.seg{display:flex;background:#0b1220cc;border-radius:99px;padding:4px;pointer-events:auto;backdrop-filter:blur(6px)}
+.seg button{width:auto;min-height:38px;border:0;border-radius:99px;background:none;color:#cbd5e1;padding:0 14px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--amber);color:var(--brown);font-weight:700}
+.gstat{pointer-events:auto;background:#0b1220cc;color:#fff;border-radius:16px;padding:6px 12px;font-size:13px;backdrop-filter:blur(6px);text-align:center;line-height:1.2}.gstat b{display:block;font-family:"Secular One";font-size:18px;color:var(--gold)}
+.gmk{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.gmk .ph{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px #0008;background:var(--amber) center/cover;display:grid;place-items:center;color:var(--brown);position:relative;transition:transform .2s}
+.gmk .ph svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.gmk .ph em{position:absolute;top:-6px;left:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--brown);color:var(--gold);font:700 12px/22px Rubik;font-style:normal;text-align:center;padding:0 5px;border:2px solid #fff}
+.gmk .lb{margin-top:4px;background:#0b1220d9;color:#fff;font:500 12px Rubik,sans-serif;padding:2px 8px;border-radius:8px;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.gmk:after{content:"";width:2px;height:8px;background:#fff;order:-0}
+.zo .gmk .ph{width:30px;height:30px;border-width:2px}.zo .gmk .ph em{display:none}.zo .gmk .lb{display:none}
+.gmk:hover .ph{transform:scale(1.08)}
+.maplibregl-popup-content{font:14px/1.45 Rubik,sans-serif;direction:rtl;text-align:right;border-radius:16px;padding:12px 14px;max-width:280px;color:#2b1a0a}
+.gp h3{margin:0 0 6px;font:400 18px "Secular One"}
+.gp .it{display:grid;grid-template-columns:minmax(0,1fr);padding:6px 0;border-top:1px solid #f0e2c2}
+.gp img{width:100%;border-radius:10px;margin-top:4px;aspect-ratio:4/3;object-fit:cover}
+.gp small{color:#86704f}
+.gempty{position:absolute;inset:auto 16px 16px;z-index:2;background:#0b1220d9;color:#fff;border-radius:14px;padding:12px;text-align:center;font-size:14px}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-beer" viewBox="0 0 24 24"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></symbol>
@@ -179,6 +202,7 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></symbol>
 </defs></svg>
 <canvas id="cf"></canvas><div id="toast" role="status"></div>
@@ -205,15 +229,21 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 
 <div id="v-group" hidden>
 <section class="card"><h2>הקבוצה במספרים</h2><div class="tiles" id="gtiles"></div></section>
-<section class="card"><h2>איפה שתינו</h2><p class="sub">כל הבירות של החבר׳ה על המפה · צבע לכל חבר</p><div class="map" id="gmap"></div><div class="mleg" id="gleg"></div><div class="plc" id="gplc"></div></section>
+<section class="card"><h2>איפה שתינו</h2><p class="sub">המקומות של החבר׳ה · את הגלובוס פותחים בתפריט למטה</p><div class="plc" id="gplc"></div></section>
 <section class="card"><h2>12 השבועות האחרונים</h2><p class="sub">ליטרים של כל הקבוצה בשבוע</p><div class="chart" id="gchart"></div></section>
 <section class="card"><h2>דירוג הבירות</h2><p class="sub">ציון ממוצע של כל החבר׳ה · לחץ על בירה לפירוט</p><div id="granks"></div></section>
 <section class="card"><h2>הכי נשתות</h2><p class="sub">לפי ליטרים · לחץ לפירוט</p><div id="gpop"></div></section>
 <section class="card"><h2>החבר׳ה</h2><p class="sub">לחץ על מישהו לראות את הנתונים שלו</p><div id="gppl"></div></section>
 </div>
+<div id="v-globe" hidden>
+<div class="gwrap"><div id="globe"></div>
+<div class="gbar"><div class="seg" id="gseg"><button data-w="me" aria-pressed="true">אני</button><button data-w="all">כל החבר׳ה</button></div><div class="gstat" id="gstat"></div></div>
+<div class="gempty" id="gempty" hidden>עוד אין בירות עם מיקום. סמן "שמור איפה אני שותה" כשאתה מוסיף בירה.</div></div>
+<div class="w"><section class="card"><h2>המקומות</h2><div id="glist"></div></section></div>
+</div>
 <div id="v-me" hidden>
 <section class="card"><h2 id="meTitle">הנתונים שלי</h2><div class="tiles" id="tiles"></div></section>
-<section class="card"><h2>המפה שלי</h2><p class="sub" id="msub">כל המקומות ששתית בהם</p><div class="map" id="mmap"></div><div class="plc" id="mplc"></div></section>
+<section class="card"><h2>המקומות שלי</h2><p class="sub" id="msub">כל המקומות ששתית בהם · את הגלובוס פותחים בתפריט למטה</p><div class="plc" id="mplc"></div></section>
 <section class="card"><h2>12 השבועות האחרונים</h2><p class="sub">ליטרים בשבוע</p><div class="chart" id="chart"></div></section>
 <section class="card"><h2>לוח שתייה</h2><p class="sub">5 השבועות האחרונים · ככל שכהה יותר, שתית יותר</p><div class="cal" id="cal"></div></section>
 <section class="card"><h2>הדירוגים שלי</h2><p class="sub">הממוצע של הציונים שנתת לכל בירה (1–10)</p><div id="ratings"></div></section>
@@ -231,7 +261,7 @@ li.ev{display:flex;gap:10px;align-items:center;justify-content:flex-start}li.ev 
 <div class="phb" style="margin-top:12px"><label class="phbtn" style="min-height:44px;border-radius:14px;cursor:pointer"><svg class="ic"><use href="#i-cam"/></svg> <span id="ph2l">הוסף תמונה</span><input type="file" accept="image/*" id="phin2" hidden></label><div class="phprev" id="phpv2" hidden><img alt=""><button type="button" aria-label="הסר תמונה"><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 <textarea id="shN" maxlength="200" rows="3" placeholder="הערה (לא חובה)" style="margin-top:12px"></textarea>
 <div class="g" style="margin-top:14px"><button type="button" id="shClr">מחק ציון</button><button type="button" class="go" id="shOk">שמור</button></div></div></div>
-<nav><button data-v="home" aria-current="true"><span><svg class="ic"><use href="#i-beer"/></svg></span>הבר</button><button data-v="group"><span><svg class="ic"><use href="#i-users"/></svg></span>הקבוצה</button><button data-v="me"><span><svg class="ic"><use href="#i-chart"/></svg></span>אני</button></nav>
+<nav><button data-v="home" aria-current="true"><span><svg class="ic"><use href="#i-beer"/></svg></span>הבר</button><button data-v="group"><span><svg class="ic"><use href="#i-users"/></svg></span>הקבוצה</button><button data-v="globe"><span><svg class="ic"><use href="#i-globe"/></svg></span>גלובוס</button><button data-v="me"><span><svg class="ic"><use href="#i-chart"/></svg></span>אני</button></nav>
 <div id="pv" hidden><img alt="תמונת בירה"></div>
 <div id="det" hidden><div><div class="dh"><div><h2 id="dT"></h2><p id="dS"></p></div><button type="button" class="xb" id="dX" aria-label="סגור"><svg class="ic"><use href="#i-x"/></svg></button></div><div class="db" id="dB"></div></div></div>
 
@@ -251,7 +281,7 @@ $("bubs").innerHTML=Array.from({length:12},(_,i)=>{const z=4+Math.random()*10;re
 const showLogin=()=>{$("login").hidden=!!me;$("who").textContent=me?"היי "+me:""};showLogin();
 $("lf").onsubmit=e=>{e.preventDefault();me=$("nm").value.trim();if(!me)return;localStorage.setItem("beerName",me);showLogin();render()};
 $("out").onclick=()=>{me="";localStorage.removeItem("beerName");$("nm").value="";showLogin()};
-document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-current",x==b);$("v-home").hidden=view!="home";$("v-me").hidden=view!="me";$("v-group").hidden=view!="group";scrollTo(0,0);render()};
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-current",x==b);$("v-home").hidden=view!="home";$("v-me").hidden=view!="me";$("v-group").hidden=view!="group";$("v-globe").hidden=view!="globe";document.body.classList.toggle("gv",view=="globe");scrollTo(0,0);render()};
 $("sizes").innerHTML=S.map(([v,n,m])=>`<button type="button" data-s="${v}"><b>${v=="c"?I("pen"):m}</b>${n}</button>`).join("");
 const paintSize=()=>{for(const b of $("sizes").children)b.setAttribute("aria-pressed",b.dataset.s==size);$("cml").hidden=size!="c"};paintSize();
 $("sizes").onclick=e=>{const b=e.target.closest("button");if(!b)return;size=b.dataset.s;try{localStorage.setItem("beerSize",size)}catch{}paintSize();if(size=="c")$("cml").focus()};
@@ -409,33 +439,43 @@ async function tagLoc(id){const c=await getLoc();if(!c){toast({m:"לא הצלח�
  const g={a:+c.latitude.toFixed(4),o:+c.longitude.toFixed(4)};await updateDoc(doc(fs,"drinks",id),{g}).catch(()=>{});
  try{const j=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=he&lat=${g.a}&lon=${g.o}`)).json(),ad=j.address||{};
   const city=ad.city||ad.town||ad.village||ad.municipality||ad.county||ad.state||"",pl=[city,ad.country].filter(Boolean).join(", ");if(pl)await updateDoc(doc(fs,"drinks",id),{pl:pl.slice(0,80),cc:(ad.country_code||"").slice(0,2)})}catch{}}
-let LL=null;function loadLeaflet(){if(LL)return LL;const js=u=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=no;document.head.append(e)});
- const css=u=>{const l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.append(l)};
- css("https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css");
- return LL=js("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js").then(()=>js("https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js")).catch(()=>{LL=null})}
-const PAL=["#f5a524","#e4572e","#2e86ab","#3bb273","#8e44ad","#d81159","#00a6a6","#ff8c42","#6c5b7b","#7cb518"];
-const maps={};
-function pcol(names){const o={};names.sort().forEach((n,i)=>o[n]=PAL[i%PAL.length]);return o}
-async function drawMap(id,list,colors){const el=$(id);if(!el||el.offsetParent===null)return;await loadLeaflet();const LF=window.L;if(!LF||!LF.markerClusterGroup)return;
- const pts=list.filter(x=>x.g&&isFinite(x.g.a)&&isFinite(x.g.o)),key=pts.map(x=>x.id+x.g.a+x.g.o+(x.pl||"")+x.type+(sc(x)||"")).join("|")+JSON.stringify(colors||{});
- let m=maps[id];
- if(!m){const map=LF.map(el,{worldCopyJump:true,zoomControl:true,attributionControl:true}).setView([25,15],2);
-  LF.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,detectRetina:false,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
-  const cl=LF.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:45,iconCreateFunction:c=>LF.divIcon({html:`<div class="mcl">${c.getChildCount()}</div>`,className:"",iconSize:[42,42]})});map.addLayer(cl);
-  const em=document.createElement("div");em.className="mempty";em.hidden=true;em.innerHTML="<span>עוד אין בירות עם מיקום.<br>סמן \"שמור איפה אני שותה\" כשאתה מוסיף בירה</span>";el.append(em);
-  m=maps[id]={map,cl,em,key:null,fit:false}}
- setTimeout(()=>m.map.invalidateSize(),50);
- if(m.key===key)return;m.key=key;m.cl.clearLayers();m.em.hidden=!!pts.length;
- const ms=pts.map(x=>{const c=colors?colors[x.name]:"#f5a524";const mk=LF.marker([x.g.a,x.g.o],{icon:LF.divIcon({className:"",html:`<div class="mpin" style="--c:${c}"><svg viewBox="0 0 24 24"><use href="#i-beer"/></svg></div>`,iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-28]})});
-  mk.bindPopup(`<b>${esc(x.type)}</b><br>${colors?esc(x.name)+" · ":""}${x.ml} מ״ל${sc(x)?" · ציון "+sc(x).toFixed(1):""}<br><span style="color:#86704f">${x.pl?esc(x.pl)+" · ":""}${new Date(x.t).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}</span>${x.n?`<br><i>${esc(x.n)}</i>`:""}`);return mk});
- m.cl.addLayers(ms);
- if(pts.length&&!m.fit){m.fit=true;const b=LF.latLngBounds(pts.map(x=>[x.g.a,x.g.o]));m.map.fitBounds(b.pad(.3),{maxZoom:13})}}
 function places(list){const g={};for(const x of list)if(x.pl)(g[x.pl]??=[]).push(x);return Object.entries(g).sort((a,b)=>sum(b[1])-sum(a[1]))}
 function placeRows(list,withPpl){const pl=places(list),cs=new Set(list.filter(x=>x.cc).map(x=>x.cc));if(!pl.length)return"";
  return`<div class="dsum"><div><b>${cs.size||"—"}</b><span>מדינות</span></div><div><b>${pl.length}</b><span>מקומות</span></div><div><b>${list.filter(x=>x.g).length}</b><span>בירות על המפה</span></div></div>`+pl.slice(0,12).map(([k,a])=>row(`${I("pin")} ${esc(k)}`,`${a.length} בירות${withPpl?" · "+[...new Set(a.map(x=>x.name))].map(esc).join(", "):""}`,`${L(sum(a))} ל׳`)).join("")}
 function renderMaps(){
- if(view=="me"){const mine=all.filter(x=>x.name==me);drawMap("mmap",mine,null);$("mplc").innerHTML=placeRows(mine,false)}
- if(view=="group"){const ns=[...new Set(all.filter(x=>x.g).map(x=>x.name))],col=pcol(ns);drawMap("gmap",all,col);$("gleg").innerHTML=ns.map(n=>`<span><i style="background:${col[n]}"></i>${esc(n)}</span>`).join("");$("gplc").innerHTML=placeRows(all,true)}}
+ if(view=="me"){const mine=all.filter(x=>x.name==me);$("mplc").innerHTML=placeRows(mine,false)||'<p class="mute">עוד אין מקומות. סמן "שמור איפה אני שותה" כשאתה מוסיף בירה.</p>'}
+ if(view=="group")$("gplc").innerHTML=placeRows(all,true)||'<p class="mute">עוד אין מקומות.</p>';
+ if(view=="globe")drawGlobe()}
+let ML=null,G=null,gWho="me",gKey="";
+function loadML(){return ML??=new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js";e.onload=ok;e.onerror=()=>{ML=null;no()};document.head.append(e)})}
+$("gseg").onclick=e=>{const b=e.target.closest("button");if(!b)return;gWho=b.dataset.w;for(const x of $("gseg").children)x.setAttribute("aria-pressed",x==b);gKey="";drawGlobe(true)};
+function spots(list){const g={};for(const x of list){if(!x.g||!isFinite(x.g.a)||!isFinite(x.g.o))continue;const k=x.pl||(x.g.a.toFixed(2)+","+x.g.o.toFixed(2));(g[k]??=[]).push(x)}
+ return Object.entries(g).map(([k,a])=>{a.sort((p,q)=>q.t-p.t);return{k,a,lat:a.reduce((s,x)=>s+x.g.a,0)/a.length,lng:a.reduce((s,x)=>s+x.g.o,0)/a.length,city:(a[0].pl||"").split(",")[0]||"מקום",ph:a.find(x=>x.p)}})}
+async function drawGlobe(refit){
+ const list=gWho=="me"?all.filter(x=>x.name==me):all,sp=spots(list);
+ $("gempty").hidden=!!sp.length;const cs=new Set(list.filter(x=>x.g&&x.cc).map(x=>x.cc));
+ $("gstat").innerHTML=`<b>${cs.size}</b>מדינות · ${sp.length} מקומות`;
+ $("glist").innerHTML=sp.sort((p,q)=>q.a[0].t-p.a[0].t).map(s=>row(`${I("pin")} ${esc(s.k)}`,`${s.a.length} בירות · לאחרונה ${fd(s.a[0].t)}${gWho=="all"?" · "+[...new Set(s.a.map(x=>x.name))].map(esc).join(", "):""}`,`${L(sum(s.a))} ל׳`)).join("")||'<p class="mute">אין עדיין מקומות.</p>';
+ try{await loadML()}catch{$("gempty").hidden=false;$("gempty").textContent="לא הצלחתי לטעון את הגלובוס. בדוק חיבור ונסה שוב.";return}
+ const ml=window.maplibregl;
+ if(!G){G={map:new ml.Map({container:"globe",attributionControl:{compact:true},center:[35,31.5],zoom:1.3,maxPitch:70,
+  style:{version:8,projection:{type:"globe"},sky:{"atmosphere-blend":["interpolate",["linear"],["zoom"],0,1,5,1,7,0]},
+   sources:{sat:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:"Imagery © Esri, Maxar, Earthstar Geographics"},
+    lbl:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19}},
+   layers:[{id:"bg",type:"background",paint:{"background-color":"#02060f"}},{id:"sat",type:"raster",source:"sat"},{id:"lbl",type:"raster",source:"lbl",paint:{"raster-opacity":.9}}]}}),mk:[]};
+  G.map.addControl(new ml.NavigationControl({showCompass:false}),"bottom-left");
+  G.map.on("zoom",()=>$("globe").classList.toggle("zo",G.map.getZoom()<2.2));$("globe").classList.add("zo");
+  G.map.on("load",()=>{G.ready=true;gKey="";drawGlobe(true)})}
+ G.map.resize();if(!G.ready)return;
+ const key=gWho+JSON.stringify(sp.map(s=>[s.k,s.a.length,s.ph?.id]));if(key==gKey)return;gKey=key;
+ G.mk.forEach(m=>m.remove());G.mk=[];
+ for(const s of sp){const el=document.createElement("div");el.className="gmk";
+  el.innerHTML=`<div class="ph" data-phb="${s.ph?esc(s.ph.id):""}">${s.ph?"":I("beer")}${s.a.length>1?`<em>${s.a.length}</em>`:""}</div><div class="lb"></div>`;el.querySelector(".lb").textContent=s.city;
+  if(s.ph){const id=s.ph.id;if(!(id in phCache))phCache[id]=getDoc(doc(fs,"photos",id)).then(d=>d.exists()?d.data().d:"").catch(()=>"");phCache[id].then(u=>{if(typeof u=="string"&&u.startsWith("data:image/")){const b=el.querySelector(".ph");b.style.backgroundImage=`url("${u}")`}})}
+  const html=`<div class="gp"><h3></h3>${s.a.slice(0,8).map(x=>`<div class="it"><b>${esc(x.type)}</b><small>${gWho=="all"?esc(x.name)+" · ":""}${x.ml} מ״ל${sc(x)?" · ציון "+sc(x).toFixed(1):""} · ${fd(x.t)}</small>${x.n?`<i>${esc(x.n)}</i>`:""}${phImg(x)}</div>`).join("")}${s.a.length>8?`<small>ועוד ${s.a.length-8}...</small>`:""}</div>`;
+  const pop=new ml.Popup({offset:30,maxWidth:"290px"}).setHTML(html);pop.on("open",()=>{pop.getElement().querySelector("h3").textContent=s.k;loadPhotos()});
+  G.mk.push(new ml.Marker({element:el,anchor:"bottom"}).setLngLat([s.lng,s.lat]).setPopup(pop).addTo(G.map))}
+ if(refit&&sp.length){if(sp.length==1)G.map.flyTo({center:[sp[0].lng,sp[0].lat],zoom:4,duration:2500});else{const b=new ml.LngLatBounds();sp.forEach(s=>b.extend([s.lng,s.lat]));G.map.fitBounds(b,{padding:80,maxZoom:6,duration:2500})}}}
 function events(){const tot={},out=[];
  for(const x of all.filter(x=>x.t>=start("day")).slice().reverse()){const n=x.name,b=tot[n]||0,a=b+x.ml;
   for(const o in tot)if(o!=n&&tot[o]>=b&&tot[o]<a)out.push({t:x.t,k:"o"+x.id+o,type:"o",a:n,b:o});
